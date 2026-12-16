@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="갤러리, 패션, 공간 브랜드를 위한 1인 웹디자인 스튜디오 마주. 브랜드만의 이야기를 찾고, 움직임으로 설명합니다.">
+<meta property="og:title" content="마주 스튜디오 · STUDIO MAJU">
+<meta property="og:description" content="갤러리, 패션, 공간 브랜드를 위한 1인 웹디자인 스튜디오 마주. 브랜드만의 이야기를 찾고, 움직임으로 설명합니다.">
+<meta property="og:image" content="img/haeon.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 96 96%22%3E%3Crect width=%2296%22 height=%2296%22 rx=%2222%22 fill=%22%230d0d0d%22/%3E%3Ccircle cx=%2236%22 cy=%2248%22 r=%2212%22 fill=%22%23ff5a36%22/%3E%3Ccircle cx=%2262%22 cy=%2248%22 r=%2212%22 fill=%22%23ff5a36%22/%3E%3C/svg%3E">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>마주 스튜디오</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@500;800&family=IBM+Plex+Sans+KR:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0e0e);--ink:light-dark(#0d0d0d,#f1f0ed);--mute:light-dark(#5a5a5a,#a3a19c);--line:light-dark(#dedcd7,#2b2b2b);--gray:light-dark(#f1f0ed,#181818);--dark:light-dark(#0d0d0d,#1a1a1a);--acc:#ff5a36}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "IBM Plex Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:break-word}
+h1,h2,h3,.big{font-family:"Gothic A1","IBM Plex Sans KR",sans-serif;font-weight:800;letter-spacing:-.045em;line-height:1.04;margin:0}
+a{color:inherit}img{display:block;max-width:100%}
+.wrap{max-width:1360px;margin:0 auto;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:var(--bg);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:31}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:68px;flex-wrap:wrap;padding-block:6px}
+.logo{line-height:0;color:var(--ink)}
+.dot{transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.apart .dl{transform:translateX(-90px)}.apart .dr{transform:translateX(90px)}
+nav.top{display:flex;gap:2px;align-items:center;flex-wrap:wrap}
+nav.top a{text-decoration:none;padding:0 14px;min-height:44px;display:inline-flex;align-items:center;font-size:16px}
+nav.top a[aria-current=page]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+nav.top .lang{all:unset;cursor:pointer;min-height:44px;display:inline-flex;align-items:center;gap:4px;padding:0 12px;font-size:14px;color:var(--mute)}nav.top .lang b{font-weight:400}nav.top .lang b.on{color:var(--ink);font-weight:600}nav.top .lang:focus-visible{outline:3px solid var(--acc)}
+nav.top a.cta{background:var(--ink);color:var(--bg);margin-left:8px;padding:0 20px;font-weight:600}
+.btn{display:inline-flex;align-items:center;gap:14px;min-height:52px;padding:0 26px;text-decoration:none;font-weight:600;border:1.5px solid currentColor;transition:background .25s,color .25s}
+.btn:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.inv{background:var(--ink);color:var(--bg);border-color:var(--ink)}.btn.inv:hover{background:var(--acc);border-color:var(--acc);color:#0d0d0d}
+.on-dark .btn:hover{background:#f1f0ed;color:#0d0d0d;border-color:#f1f0ed}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.label{font-size:15px;color:var(--mute);margin:0 0 18px}
+.mega{font-size:clamp(46px,8.4vw,128px)}
+.h2{font-size:clamp(34px,5vw,72px)}
+.split{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(24px,4vw,64px)}
+section{padding-block:clamp(64px,9vw,140px)}
+.on-dark{background:var(--dark);color:#f1f0ed}.on-dark .label,.on-dark .m{color:#a3a19c}
+.shot{background:#ddd;overflow:hidden;aspect-ratio:800/505}
+.shot img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+a:hover .shot img{transform:scale(1.035)}
+/* hero */
+.hero{position:relative;padding-block:clamp(48px,7vw,110px) clamp(80px,10vw,150px);overflow:hidden}
+.hero h1{position:relative;z-index:2}
+.float{position:absolute;z-index:1;width:clamp(150px,17vw,250px);box-shadow:0 30px 50px -30px rgba(0,0,0,.45);will-change:transform}
+.hero .intro{position:relative;z-index:2;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:32px;margin-top:clamp(40px,6vw,80px);align-items:end}
+.hero .intro p{margin:0;font-size:clamp(18px,1.6vw,21px);max-width:560px}
+@media(max-width:1000px){.float{display:none}}
+.namesec{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:clamp(28px,5vw,72px);align-items:center;margin-top:clamp(40px,5vw,72px)}
+.namelogo{background:var(--gray);aspect-ratio:5/4;display:grid;place-items:center;padding:6%}
+.namelogo svg{width:100%;height:auto;color:var(--ink)}
+.namelogo .mk circle{fill:var(--bg);stroke:var(--ink);stroke-width:1.5}.namelogo .mk text{fill:var(--ink);font:600 14px 'IBM Plex Sans KR',sans-serif;text-anchor:middle}
+.namelist{display:grid;gap:0;border-top:2px solid var(--ink)}
+.namelist>div{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;padding:18px 0;border-bottom:1px solid var(--line)}
+.namelist i{font-style:normal;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center;font-size:14px;font-weight:600}
+.namelist h3{font-size:21px;margin-bottom:4px;letter-spacing:-.02em}.namelist p{margin:0;color:var(--mute);font-size:16px}
+/* stage: scattered works align */
+.stagesec{height:250vh;position:relative;padding:0}
+.stagestick{position:sticky;top:68px;height:calc(100vh - 68px);overflow:hidden}
+.herotext{position:absolute;left:0;right:0;top:clamp(28px,7vh,80px);z-index:3;pointer-events:none;will-change:transform,opacity}
+.herotext .mega{font-size:clamp(46px,8vw,124px)}
+html[lang=en] .herotext .mega{font-size:clamp(40px,6.2vw,96px);letter-spacing:-.04em}
+@media(min-width:901px){.herotext .mega{max-width:58%}}
+#deck{position:absolute;inset:0;z-index:2}
+.dc{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform;text-decoration:none}
+.dc .shot{box-shadow:0 26px 44px -26px rgba(0,0,0,.5)}
+.dc .cap{display:block;margin-top:8px;font-size:14px;font-weight:600;opacity:0;transition:opacity .3s}
+.endcap{position:absolute;left:0;right:0;bottom:clamp(18px,4vh,44px);z-index:3;display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;opacity:0;pointer-events:none}
+.endcap.on{pointer-events:auto}
+.endcap h2{font-size:clamp(26px,3vw,44px)}
+.fill span{color:color-mix(in srgb,currentColor 22%,transparent);transition:color .25s}.fill span.on{color:inherit}
+.expand{will-change:clip-path}
+#intro{position:fixed;inset:0;z-index:70;background:var(--bg);display:grid;place-items:center;animation:introOut .5s 1.15s forwards}
+#intro i{position:absolute;width:22px;height:22px;border-radius:50%;background:var(--acc);top:50%;margin-top:-11px}
+#intro i:first-child{left:50%;margin-left:-29px;animation:inL 1s cubic-bezier(.7,0,.2,1) both}#intro i:last-child{left:50%;margin-left:7px;animation:inR 1s cubic-bezier(.7,0,.2,1) both}
+@keyframes inL{from{transform:translateX(-38vw)}}@keyframes inR{from{transform:translateX(38vw)}}@keyframes introOut{to{opacity:0;visibility:hidden}}
+/* work rows */
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(20px,4vw,56px);align-items:center;padding-block:clamp(36px,5vw,64px);border-top:1px solid #2f2f2f;text-decoration:none}
+.row h3{font-size:clamp(32px,4vw,58px)}
+.row p{margin:14px 0 0;color:#bdbbb6;max-width:520px}
+.row .k{font-size:15px;color:#a3a19c;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(40px,5vw,80px) clamp(16px,2.4vw,32px);align-items:start}
+.grid .card{grid-column:span var(--s,6)}
+@media(max-width:900px){.grid .card{grid-column:span 12}}
+.card{text-decoration:none;display:flex;flex-direction:column;gap:16px}
+.card .t{display:flex;justify-content:space-between;gap:16px;align-items:baseline;border-top:1px solid #2f2f2f;padding-top:14px}
+.card h3{font-size:clamp(26px,2.6vw,36px)}
+.card span{color:#a3a19c;font-size:15px;text-align:right}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:36px 0 48px}
+.chip{font:inherit;font-size:15px;min-height:44px;padding:0 18px;border:1.5px solid #4a4a4a;background:transparent;color:#f1f0ed;cursor:pointer}
+.chip[aria-pressed=true]{background:#f1f0ed;color:#0d0d0d;border-color:#f1f0ed}
+/* case */
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));border-top:2px solid var(--ink)}
+.facts div{padding:18px 18px 18px 0;border-bottom:1px solid var(--line)}
+.facts b{display:block;font-weight:400;font-size:14px;color:var(--mute)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0;border-top:2px solid var(--ink)}
+.cols div{padding:22px 28px 0 0}
+.cols h3{font-size:24px;margin-bottom:10px}.cols p{margin:0;color:var(--mute)}
+.sw{display:flex;gap:0;flex-wrap:wrap}.sw div{width:min(25%,140px);font-size:13px;color:var(--mute)}.sw span{display:block;aspect-ratio:1;border:1px solid var(--line)}
+.bigq{font-size:clamp(26px,3vw,42px);line-height:1.25}
+/* think */
+.principle{padding-block:clamp(56px,8vw,120px);border-top:2px solid var(--ink)}
+.principle .word{font-size:clamp(60px,9vw,150px);line-height:.95;white-space:nowrap}
+.principle .word i{font-style:normal;color:var(--acc)}
+.applied{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(20px,4vw,56px);align-items:end;margin-top:clamp(36px,5vw,64px)}
+.applied p{margin:0;color:var(--mute)}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));border-top:1px solid #2f2f2f}
+.fields div{padding:24px 24px 0 0}.fields h3{font-size:30px;margin-bottom:8px}.fields p{margin:0;color:#bdbbb6}.fields b{display:block;margin-top:10px;color:var(--acc);font-weight:600;font-size:15px}
+/* ask */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));border-top:2px solid var(--ink)}
+.steps div{padding:18px 16px 0 0}.steps b{display:block}.steps span{color:var(--mute);font-size:15px}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:0;border:2px solid var(--ink)}
+.plan{padding:32px;display:flex;flex-direction:column;gap:14px;border-right:1px solid var(--line)}
+.plan.pick{background:var(--ink);color:var(--bg)}.plan.pick .m{color:color-mix(in srgb,var(--bg) 65%,transparent)}
+.plan .price{font-family:"Gothic A1",sans-serif;font-weight:800;font-size:40px;letter-spacing:-.03em}
+.plan ul{margin:0;padding-left:18px}.plan .m{margin:0;color:var(--mute);font-size:15px}
+.band{background:var(--acc);color:#0d0d0d}
+.band .btn:hover{background:#0d0d0d;color:#fff;border-color:#0d0d0d}
+footer{background:var(--dark);color:#a3a19c;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-block:32px}
+/* motion */
+#wipe{position:fixed;inset:0;background:#0d0d0d;z-index:50;transform:scaleY(0);transform-origin:bottom;pointer-events:none}
+#wipe.in{transition:transform .38s cubic-bezier(.7,0,.3,1);transform:scaleY(1)}
+#wipe.out{transform-origin:top;transition:transform .45s cubic-bezier(.7,0,.3,1);transform:scaleY(0)}
+#view{position:fixed;left:0;top:0;z-index:60;width:84px;height:84px;border-radius:50%;background:var(--acc);color:#0d0d0d;display:grid;place-items:center;font-weight:600;font-size:15px;pointer-events:none;transform:translate(-50%,-50%) scale(0);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+#view.on{transform:translate(-50%,-50%) scale(1)}
+.page{animation:rise .7s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+@media(hover:none){#view{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}#wipe,#view,#intro{display:none}.stagesec{height:100vh}.fill span{color:inherit}}
+</style>
+</head>
+<body>
+
+
+<div id="intro" aria-hidden="true"><i></i><i></i></div>
+<div id="wipe" aria-hidden="true"></div>
+<div id="view" aria-hidden="true">보기</div>
+
+<header><div class="wrap bar">
+ <a class="logo" href="#home" id="logoLink" aria-label="마주 홈으로"><svg id="mark" class="apart" viewBox="0 0 440 280" width="100" height="64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"><path d="M20 200V150Q20 120 50 120Q80 120 80 150V200M80 150Q80 120 110 120Q140 120 140 150V200"/><circle cx="210" cy="160" r="40"/><path d="M250 120V200"/><path d="M300 120V215Q300 250 268 250"/><path d="M350 120V170Q350 200 380 200Q410 200 410 170V120V200"/></g><circle class="dot dl" cx="258" cy="86" r="12" fill="#ff5a36"/><circle class="dot dr" cx="292" cy="86" r="12" fill="#ff5a36"/></svg></a>
+ <nav class="top" aria-label="Main"><a href="#home" data-r="home"></a><a href="#work" data-r="work"></a><a href="#think" data-r="think"></a><button class="lang" id="lang" aria-label="언어 바꾸기 / Switch language"><b data-l="ko">KR</b> / <b data-l="en">EN</b></button><a href="#ask" data-r="ask" class="cta"></a></nav>
+</div></header>
+
+<main id="app"></main>
+
+<footer><div class="wrap"><span id="foot1"></span><span id="foot2"></span></div></footer>
+
+<script>
+{
+let lang='ko';
+try{const s=localStorage.getItem('maju-lang');if(s==='en'||s==='ko')lang=s;else if(!(navigator.language||'').startsWith('ko'))lang='en'}catch(e){}
+const t=(k,e)=>lang==='en'?e:k;
+const W=[
+ {id:'haeon',name:'해온',en:'HAEON',f:'산업',kind:['종합물류','Integrated logistics'],url:'https://haeon-logistics.baegyeongryul.chatgpt.site/',pal:['#102e37','#eaf1ee','#2f6fd8','#8a9a9f'],
+  head:['바다를 건너, 비즈니스를 잇다.','Across the sea, connecting business.'],
+  q:['물류 회사의 홈페이지는 대부분 서비스 목록으로 시작해요. 그런데 화주가 정말 궁금한 건 "내 화물이 어떤 길로 가는가"였어요.','Most logistics sites open with a list of services. But what shippers really want to know is "which way will my cargo travel?"'],
+  sig:['스크롤하면 배가 출항 → 항해 → 연결의 세 장면을 따라가고, 드래그로 돌리는 지구본에서 항로를 직접 골라 볼 수 있어요.','Scrolling follows a ship through three scenes, departure, voyage and arrival, and a draggable globe lets you pick a route yourself.'],
+  choices:[[['장면','첫 화면 전체를 바다 위의 배 한 척으로 채워, 회사 소개보다 "여정"이 먼저 보이게 했어요.'],['Scene','One ship at sea fills the first screen, so the journey is seen before the company.']],[['구조','서비스, 산업, 네트워크, 프로젝트를 독립 페이지로 나눠 기업 담당자가 필요한 정보로 바로 가게 했어요.'],['Structure','Services, industries, network and projects each get a page, so a buyer goes straight to what they need.']],[['끝맺음','모든 흐름이 "견적 요청서 만들기"로 이어져, 둘러보다가 자연스럽게 문의하게 했어요.'],['Ending','Every path leads to "build a quote request", so browsing turns naturally into an inquiry.']]],
+  why:['물류는 눈에 보이지 않는 서비스라서, 화면에서 "이동" 자체를 경험하게 하는 것이 가장 강한 설명이라고 봤어요.','Logistics is an invisible service, so letting people experience the movement itself is the strongest explanation.']},
+ {id:'ohu',name:'오후',en:'OHU',f:'공간 · 조명',kind:['디자이너 조명 스튜디오','Designer lighting studio'],url:'https://ohu-lighting-studio.baegyeongryul.chatgpt.site/',pal:['#f8f8f3','#c8452f','#2c47c6','#e2b83a'],
+  head:['빛에도, 자리가 있다.','Light has its place, too.'],
+  q:['조명은 사진 한 장으로는 절반만 보여요. 켜기 전의 형태와 켠 뒤의 분위기가 완전히 다르기 때문이에요.','A single photo shows only half of a lamp. Its form when off and its mood when on are completely different.'],
+  sig:['시간대(14:00 · 18:30 · 22:00)와 조명 밝기를 따로 움직이며 같은 방이 어떻게 달라지는지 보는 "빛 체험".','A "light study" where you move the time of day (14:00, 18:30, 22:00) and the lamp\'s brightness separately and watch the same room change.'],
+  choices:[[['색','파랑 한 면, 빨강 한 원, 노랑 한 점. 조명의 형태 언어를 그대로 브랜드 색으로 썼어요.'],['Colour','A blue plane, a red disc, a yellow dot. The lamps\' own shapes became the brand palette.']],[['구조','20개 조명을 쓰임별로 고르고, 마음에 드는 것을 "나의 셀렉션"에 담아 두게 했어요.'],['Structure','Twenty lamps sorted by use, with a "my selection" list to keep favourites.']],[['글','"켜기 전에는 오브제, 켜고 나면 나의 공간"처럼 짧은 두 줄 리듬으로 카피를 맞췄어요.'],['Copy','Short two-line rhythms: "An object when off. Your space when on."']]],
+  why:['고객이 사고 싶은 건 조명 자체보다 "그 조명이 켜진 저녁"이라서, 시간을 직접 움직이게 하는 장치를 중심에 뒀어요.','People don\'t buy a lamp so much as the evening it lights, so the centre of the site is a control over time itself.']},
+ {id:'gangeok',name:'간격',en:'GANGEOK',f:'공간 · 조명',kind:['건축 · 공간 디자인','Architecture & spatial design'],url:'https://gangeok-architecture.baegyeongryul.chatgpt.site/',pal:['#302a23','#efe9df','#b89a6e','#5f6b4c'],
+  head:['장소의 결을 따라, 일상의 공간을 만듭니다.','Following the grain of a place, we make everyday spaces.'],
+  q:['건축사무소 사이트는 사진이 다 해 주는 것처럼 보이지만, 의뢰인은 "이 사람들은 어떻게 생각하고 일하나"를 알고 싶어 해요.','Architecture sites seem to let photos do the work, but clients want to know how the studio thinks and works.'],
+  sig:['설계 과정을 듣기 → 방향 세우기 → 구체화 → 함께 확인하기 네 단계로 넘겨 보며, 단계마다 무엇을 받는지 보여주는 장면.','A four-step process, listen, define, develop, coordinate, that shows what the client receives at each stage.'],
+  choices:[[['사진','석재와 소나무 마당이 화면을 가득 채우도록 글은 아래쪽에 작게 두었어요.'],['Photography','Text sits small at the bottom so the stone and pine courtyard fill the screen.']],[['정보','프로젝트마다 면적과 연도를 카드에 정리해 한눈에 규모를 가늠하게 했어요.'],['Information','Each project card shows area and year, so scale reads at a glance.']],[['이름','"간격"이라는 이름처럼 이미지 사이의 여백을 넉넉히 두었어요.'],['Name','True to "Gangeok" (interval), generous gaps sit between images.']]],
+  why:['좋은 공간은 결과보다 과정에서 신뢰가 생긴다고 봤어요. 그래서 완성 사진 다음에 "어떻게"를 가장 크게 보여줬어요.','Trust in a space comes from the process more than the result, so "how" is shown largest, right after the finished photos.']},
+ {id:'jegakgak',name:'제각각',en:'JEGAKGAK',f:'패션',kind:['캐주얼 의류 콘셉트 스토어','Casual clothing concept store'],url:'https://jegakgak-wardrobe.baegyeongryul.chatgpt.site/#/',pal:['#f6f5f1','#1d1d1b','#26305a','#c9b48e'],
+  head:['같은 하루도, 입는 방식은 제각각.','Same day, everyone wears it their way.'],
+  q:['작은 의류 브랜드는 상품은 많은데 "이걸 어떻게 입지?"를 보여주지 못해 장바구니에서 멈추는 경우가 많아요.','Small clothing brands have plenty of items but rarely show "how do I wear this?", so shoppers stall at the cart.'],
+  sig:['48개 상품을 8가지 착장으로 묶은 "스타일 노트". 상품을 보다가 그 옷이 들어간 코디로 바로 넘어갈 수 있어요.','"Style notes" group 48 items into 8 outfits, so from any item you can jump to the looks it belongs to.'],
+  choices:[[['글꼴','"Every day, your way."를 기울인 명조로 크게 써서, 캐주얼하지만 단정한 브랜드 톤을 잡았어요.'],['Type','"Every day, your way." set large in an italic serif: casual, but neat.']],[['구조','컬렉션 · 스타일 노트 · 우리의 시선 세 갈래로 단순하게 나눴어요.'],['Structure','Just three paths: collection, style notes and our view.']],[['공유','상품마다 공유 이미지와 설명을 넣어, 인스타로 퍼져도 제대로 보이게 했어요.'],['Sharing','Every item has its own share image and description, so it looks right when it spreads on Instagram.']]],
+  why:['옷은 혼자 팔리지 않고 조합으로 팔린다고 봤어요. 브랜드 이름인 "제각각"을 기능으로 옮긴 게 스타일 노트예요.','Clothes sell as combinations, not alone. Style notes turn the brand name, "each their own", into a feature.']},
+ {id:'optik',name:'옵틱',en:'OPTIK',f:'예술 · 전시',kind:['카메라와 렌즈의 빛 아카이브','A light archive of cameras and lenses'],url:'https://optik-contact-room-study.baegyeongryul.chatgpt.site/',pal:['#e9edf1','#1a1f26','#d9542b','#9aa7b4'],
+  head:['빛은 지나가도, 시선은 남는다.','Light passes. The way we see remains.'],
+  q:['카메라 소개 페이지는 사양표로 가득해요. 그런데 사람이 카메라를 고르는 진짜 이유는 "어떻게 보고 싶은가"예요.','Camera pages are full of spec tables. But people really choose a camera for how they want to see.'],
+  sig:['시간 다이얼을 돌리면 빛이 바뀌고, 방과 방 사이를 스크롤과 방향키로 걸어 다니는 전시 구성.','An exhibition you walk through with scroll and arrow keys, where a time dial changes the light.'],
+  choices:[[['형식','제품 사이트가 아닌 "전시"로 설정해, 카메라 바디 10대와 렌즈 10개를 전시실처럼 배치했어요.'],['Format','Framed as an exhibition, not a store: ten bodies and ten lenses laid out like galleries.']],[['타이포','배경에 PERSPECTIVE를 거대하게 깔고 그 위로 카메라가 궤도를 도는 구도로 "시선"을 표현했어요.'],['Typography','A giant PERSPECTIVE behind cameras on an orbit expresses the idea of viewpoint.']],[['정직함','브랜드와 무관한 독립 디자인 연구임을 첫 화면부터 밝혔어요.'],['Honesty','The first screen states it is an independent design study, not affiliated with the brand.']]],
+  why:['도구보다 시선을 보여주고 싶었어요. 그래서 기능 설명 대신 빛의 시간을 직접 바꾸는 장치를 골랐어요.','I wanted to show viewpoint rather than tools, so instead of features there is a control that changes the light.']},
+ {id:'ieum',name:'이음',en:'IEUM',f:'산업',kind:['산업 자동화','Industrial automation'],url:'https://ieum-automation-20261114.baegyeongryul.chatgpt.site/',pal:['#f3f3ee','#16181a','#e2572b','#9ea3a8'],
+  head:['가능성을 잇고, 생산을 움직이다.','Connecting possibilities, moving production.'],
+  q:['자동화 회사는 로봇, 검사기, 제어 장비를 따로따로 소개하곤 해요. 고객이 사는 건 장비가 아니라 "멈추지 않는 라인"인데요.','Automation firms usually present robots, inspection and controls separately. But clients buy a line that never stops, not machines.'],
+  sig:['공정 흐름도를 누르거나 자동 재생하면 조립 → 검사 → 이송 → 제어가 하나의 흐름으로 이어지는 인터랙티브 다이어그램.','An interactive flow diagram where assembly, inspection, handling and control play as one continuous process.'],
+  choices:[[['영상','첫 화면을 실제 공장 라인 영상으로 채워, 설명 전에 "움직이는 현장"을 먼저 보여줬어요.'],['Video','A live factory line fills the first screen, showing the floor in motion before any explanation.']],[['이름','"이음"이라는 이름대로, 모든 섹션을 끊기지 않는 하나의 공정으로 엮었어요.'],['Name','True to "Ieum" (connection), every section is woven into one unbroken process.']],[['배려','움직임 켜기·끄기 버튼을 둬서 발표 화면이나 저사양 PC에서도 편하게 보게 했어요.'],['Care','A motion on/off switch keeps it comfortable on presentation screens and older PCs.']]],
+  why:['B2B 고객은 바쁘기 때문에, 긴 설명 대신 흐름도 한 장으로 "우리가 무엇을 잇는지" 이해시키는 게 핵심이었어요.','B2B clients are busy, so one flow diagram explains what we connect better than long text.']},
+ {id:'reps',name:'렙스',en:'REPS',f:'라이프스타일',kind:['퍼스널 트레이닝 스튜디오','Personal training studio'],url:'https://reps-performance-studio-20261114.baegyeongryul.chatgpt.site/',pal:['#131512','#eef2e8','#c6f432','#4a5045'],
+  head:['당신을 바꾸는 건, 당신이 쌓아온 한 번의 반복.','What changes you is every single rep you\'ve built.'],
+  q:['운동 스튜디오 사이트는 "변신 전후" 사진으로 가득해요. 그게 오히려 처음 운동하는 사람을 멀어지게 해요.','Gym sites are full of before-and-after photos, which push beginners away.'],
+  sig:['기초 · 근력 · 컨디셔닝 프로그램을 나의 출발점에서 고르고, 첫 수업 전 궁금한 점을 미리 풀어 주는 흐름.','Choose Foundation, Strength or Conditioning from your own starting point, with first-session questions answered up front.'],
+  choices:[[['타이포','"BUILT BY YOU."를 화면 절반 크기로 쓰고 YOU만 라임색으로 칠해, 주인공이 고객임을 말했어요.'],['Typography','"BUILT BY YOU." at half-screen size, with only YOU in lime: the client is the hero.']],[['메시지','"나를 이해하기, 움직임에 집중하기, 기록하고 이어가기" 세 원칙으로 코칭 철학을 정리했어요.'],['Message','Three coaching principles: understand yourself, focus on movement, track and continue.']],[['진입 장벽','첫 수업 자주 묻는 질문을 넣어 처음 오는 사람의 걱정을 먼저 덜었어요.'],['First step','A first-session FAQ eases newcomers\' worries before they arrive.']]],
+  why:['경쟁에서 이기는 이야기 대신 "어제의 나보다 한 번 더"라는 개인의 기준을 브랜드의 중심으로 삼았어요.','Instead of beating others, the brand centres on a personal standard: one more rep than yesterday.']}
+];
+const FL={'전체':'All','공간 · 조명':'Space & lighting','패션':'Fashion','예술 · 전시':'Art & exhibition','산업':'Industry','라이프스타일':'Lifestyle'};
+const FILTERS=Object.keys(FL);
+const fl=f=>t(f,FL[f]);
+const x=(v)=>Array.isArray(v)?t(v[0],v[1]):v;
+const nm=w=>t(w.name,w.en.charAt(0)+w.en.slice(1).toLowerCase());
+let filter='전체';
+const img=(w,eager)=>`<div class="shot"><img src="img/${w.id}.jpg" alt="${t(w.name+' 사이트 첫 화면',w.en+' website home screen')}" ${eager?'':'loading="lazy"'} width="800" height="505"></div>`;
+const SPANS=[7,5,4,4,4,6,6];
+const card=(w,k)=>`<a class="card" style="--s:${SPANS[k%SPANS.length]}" href="#work-${w.id}" data-view>${img(w)}<div class="t"><h3>${nm(w)} <span style="font-size:.55em;color:#a3a19c">${t(w.en,w.name)}</span></h3><span>${x(w.kind)} · ${fl(w.f)}<br>2026 · ${t('콘셉트','Concept')}</span></div></a>`;
+const row=w=>`<a class="row" href="#work-${w.id}" data-view>${img(w)}<div><p class="k">${x(w.kind)} · ${fl(w.f)}</p><h3>${nm(w)}</h3><p>${x(w.q)}</p></div></a>`;
+const band=(tt,p,href,b)=>`<section class="band"><div class="wrap split" style="align-items:end"><h2 class="h2">${tt}</h2><div><p style="margin:0 0 26px;font-size:19px">${p}</p><a class="btn" href="${href}">${b} <span aria-hidden="true">→</span></a></div></div></section>`;
+const FORM='brief/';
+
+const P={
+home:()=>`
+<section class="stagesec" id="stagesec"><div class="stagestick">
+ <div class="wrap herotext" id="herotext"><p class="label">${t('STUDIO MAJU · 갤러리, 패션, 공간 브랜드를 위한 1인 웹디자인 스튜디오','STUDIO MAJU · A one-person web design studio for galleries, fashion and spatial brands')}</p><h1 class="mega">${t('화면 너머,<br>사람과 작품이<br>마주하는 자리.','Beyond the screen,<br>where people<br>meet the work.')}</h1></div>
+ <div id="deck">${W.map(w=>`<a class="dc" href="#work-${w.id}" data-view aria-label="${t(w.name+' 작업 보기','View '+nm(w))}">${img(w,1)}<span class="cap">${nm(w)} · ${x(w.kind)}</span></a>`).join('')}</div>
+ <div class="wrap endcap" id="endcap"><h2>${t('흩어져 있던 일곱 브랜드가,<br>각자의 질문으로 마주했어요.','Seven scattered brands,<br>now face to face with their questions.')}</h2><a class="btn inv" href="#work">${t('작업 자세히 보기','See the work')} <span aria-hidden="true">→</span></a></div>
+</div></section>
+<section class="hero" style="padding-block:clamp(56px,7vw,100px)"><div class="wrap">
+ <div class="intro" style="margin-top:0"><p>${t('브랜드만의 이야기를 찾고, 글로 다 담기 어려운 것은 움직임으로 풀어냅니다. 기획부터 디자인, 개발까지 한 사람이 끝까지 책임져요.','I find the story only a brand can tell, and explain with motion what words can\'t hold. Planning, design and development, handled end to end by one person.')}</p><div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end"><a class="btn inv" href="#work">${t('작업 보기','View work')} <span aria-hidden="true">→</span></a><a class="btn" href="#ask">${t('의뢰하기','Start a project')}</a></div></div>
+</div></section>
+<section class="on-dark"><div class="wrap">
+ <div style="display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(28px,4vw,56px)"><h2 class="mega">${t('작업','Work')}</h2><a class="btn" href="#work">${t('전체 작업 보기','All projects')} <span aria-hidden="true">→</span></a></div>
+ ${W.slice(0,3).map(row).join('')}
+</div></section>
+<section><div class="wrap">
+ <p class="label">${t('마주의 생각','How maju thinks')}</p>
+ <div class="split" style="align-items:end"><h2 class="h2 fill">${t('이야기에서 시작하고, 움직임으로 설명하고, 덜어내서 남깁니다.','Start from a story, explain with motion, keep only what matters.')}</h2><div><p style="margin:0 0 26px;color:var(--mute)">${t('기술은 사람을 잇기도 하지만, 각자의 화면 속에 머물게도 해요. 마주는 브랜드와 손님, 작품과 관람객이 화면에서도 서로를 마주하도록 설계합니다.','Technology connects people, but it can also keep each of us inside our own screen. maju designs so that brands and customers, works and visitors, meet face to face, even on a screen.')}</p><a class="btn" href="#think">${t('생각과 이름 이야기 읽기','Read the thinking and the name')} <span aria-hidden="true">→</span></a></div></div>
+</div></section>
+${band(t('다음 마주침을<br>함께 설계해요.','Let\'s design<br>the next encounter.'),t('15분짜리 사전 질문지로 시작해요. 미팅 없이도 충분한 비대면 브리핑으로 진행합니다.','It starts with a 15-minute questionnaire. No meetings needed: we work through clear remote briefings.'),'#ask',t('의뢰 방식 보기','How it works'))}`,
+
+work:()=>`
+<section class="on-dark" style="min-height:100vh"><div class="wrap">
+ <p class="label">${t('작업 · '+W.length+'개의 브랜드','Work · '+W.length+' brands')}</p>
+ <h1 class="mega">${t('하나의 질문에서<br>하나의 사이트로.','From one question<br>to one website.')}</h1>
+ <p style="color:#bdbbb6;max-width:620px;margin:28px 0 0;font-size:19px">${t('작업마다 그 브랜드만의 질문 하나에서 출발했어요. 카드를 누르면 왜 이렇게 디자인했는지 볼 수 있어요. 모든 작업은 가상 브랜드로 만든 콘셉트예요.','Each project began with one question only that brand could ask. Open a card to see why it was designed the way it was. All projects are concepts for fictional brands.')}</p>
+ <div class="chips" role="group" aria-label="${t('분야로 거르기','Filter by field')}">${FILTERS.map(f=>`<button class="chip" data-f="${f}" aria-pressed="${f===filter}">${fl(f)}</button>`).join('')}</div>
+ <div class="grid" id="cards">${W.filter(w=>filter==='전체'||w.f===filter).map((w,k)=>card(w,k)).join('')}</div>
+</div></section>`,
+
+case:w=>{const n=W[(W.indexOf(w)+1)%W.length];return `
+<section style="padding-bottom:clamp(32px,4vw,56px)"><div class="wrap">
+ <p class="label"><a href="#work" style="text-decoration:none">← ${t('작업','Work')}</a> · ${x(w.kind)}</p>
+ <h1 class="mega" style="font-size:clamp(42px,7vw,108px)">${x(w.head)}</h1>
+</div></section>
+<div class="expand" id="expand">${img(w,1)}</div>
+<section><div class="wrap">
+ <div class="facts"><div><b>${t('브랜드','Brand')}</b>${w.name} ${w.en}</div><div><b>${t('업종','Industry')}</b>${x(w.kind)}</div><div><b>${t('역할','Role')}</b>${t('기획 · 디자인 · 개발 (1인)','Strategy · Design · Development (solo)')}</div><div><b>${t('성격','Type')}</b>${t('가상 브랜드 콘셉트','Fictional brand concept')}</div></div>
+ <div class="split" style="margin-top:clamp(56px,7vw,100px);align-items:start"><div><p class="label">${t('출발한 질문','The question')}</p><p class="big bigq">${x(w.q)}</p></div><div><p class="label">${t('시그니처 인터랙션','Signature interaction')}</p><p style="font-size:20px;margin:0">${x(w.sig)}</p><p class="label" style="margin-top:40px">${t('왜 이렇게 했나','Why')}</p><p style="font-size:20px;margin:0">${x(w.why)}</p></div></div>
+ <div style="margin-top:clamp(56px,7vw,100px)"><p class="label">${t('디자인 선택','Design decisions')}</p><div class="cols">${w.choices.map(c=>{const v=t(c[0],c[1]);return `<div><h3>${v[0]}</h3><p>${v[1]}</p></div>`}).join('')}</div></div>
+ <div class="split" style="margin-top:clamp(56px,7vw,100px);align-items:end"><div><p class="label">${t('브랜드 색','Brand colours')}</p><div class="sw">${w.pal.map(c=>`<div><span style="background:${c}"></span>${c}</div>`).join('')}</div></div><div style="display:flex;justify-content:flex-end"><a class="btn inv" href="${w.url}">${t('실제 사이트 보기','Visit the live site')} ↗</a></div></div>
+</div></section>
+<a href="#work-${n.id}" class="on-dark" data-view style="display:block;text-decoration:none"><div class="wrap split" style="padding-block:clamp(56px,7vw,100px);align-items:center"><div><p class="label">${t('다음 작업','Next project')}</p><h2 class="h2">${nm(n)}</h2><p style="color:#bdbbb6">${x(n.kind)}</p></div>${img(n)}</div></a>`},
+
+think:()=>{const g=id=>W.find(w=>w.id===id);const NL=[[['두 점, 두 사람','a와 j 위에 올린 두 점은 서로를 바라보는 두 사람이에요. 코랄은 차가운 화면 속에 남은 사람의 체온 같은 색이에요.'],['Two dots, two people','The dots above a and j are two people looking at each other. Coral is the colour of body warmth inside a cold screen.']],[['두 점 사이의 틈','닿을 듯 닿지 않는 그 틈이 여백이에요. 마주칠 자리를 남겨 두는 것, 그게 마주가 디자인하는 방식이에요.'],['The gap between','The gap where they almost touch is the white space. Leaving room for an encounter is how maju designs.']],[['내미는 손','j의 꼬리는 a 쪽으로 휘어 있어요. 먼저 다가가 손을 내미는 태도를 담았어요.'],['A reaching hand','The tail of the j curves toward the a: the attitude of reaching out first.']],[['곧게 선 글자','글자는 기울이지 않았어요. 가볍거나 장난스럽지 않게, 감정은 점 두 개에만 맡겼어요.'],['Upright letters','The letters stand straight. Nothing playful or light: all the feeling is left to two dots.']]];
+ const PR=[
+ [['이야기','에서 시작해요'],['Story','Start from a story'],'jegakgak',['화면을 그리기 전에 그 브랜드만의 사연을 먼저 찾아요. 사전 질문지, 손님이 남긴 후기와 리뷰, 게시판의 질문에서 사람들이 실제로 쓰는 말을 모으고, 그 안에서 핵심 메시지 한 줄을 뽑아요.','Before drawing a screen, I look for the story only that brand has. I gather the words customers actually use, in questionnaires, reviews and message boards, and draw one core message from them.'],['제각각에서는 브랜드 이름 그 자체가 이야기였어요. "같은 하루도 입는 방식은 제각각"이라는 말을 48개 상품을 8가지 착장으로 묶는 스타일 노트 기능으로 옮겼어요.','For Jegakgak, the name itself was the story. "Same day, everyone wears it their way" became style notes that group 48 items into 8 outfits.']],
+ [['움직임','으로 설명해요'],['Motion','Explain with motion'],'haeon',['항로, 빛의 시간, 공정의 흐름처럼 글로 다 담기 어려운 것은 스크롤과 화면 전환으로 풀어요. 사람은 읽을 때보다 직접 움직여 볼 때 더 오래 기억하니까요. 대신 효과는 브랜드마다 하나, 그 브랜드의 이야기에서 나온 것만 써요.','Routes, the time of light, the flow of a process: what words can\'t hold, I explain through scroll and transitions, because people remember what they move more than what they read. Just one effect per brand, born from its story.'],['해온에서는 스크롤이 곧 항해예요. 배가 출항해 바다를 건너는 세 장면을 따라가는 동안, 물류라는 보이지 않는 서비스가 눈앞의 여정이 돼요.','For Haeon, scrolling is the voyage. Following a ship across three scenes, an invisible service becomes a journey you can see.']],
+ [['여백','을 남겨요'],['Space','Leave room'],'gangeok',['여백을 남겨야 작품과 사람이 보여요. 꾸밈을 더하기보다 읽히는 것을 먼저 챙기고, 모든 사이트에 "움직임 줄이기"를 넣어 누구나 편하게 볼 수 있게 해요. 빈 자리는 비어 있는 게 아니라, 마주칠 자리를 남겨 둔 거예요.','White space lets the work and the people show. Readability comes before decoration, and every site has a "reduce motion" option so anyone can browse comfortably. An empty space is not empty: it is room left for an encounter.'],['간격에서는 글을 화면 아래쪽에 작게 두고 공간 사진이 화면을 가득 채우게 했어요. 이름처럼, 이미지와 이미지 사이의 간격이 설계의 일부예요.','For Gangeok, text sits small at the bottom and the photos fill the screen. As the name says, the interval between images is part of the design.']]];
+ return `
+<section><div class="wrap">
+ <p class="label">${t('마주의 생각','How maju thinks')}</p>
+ <h1 class="mega" style="font-size:clamp(42px,7vw,108px)">${t('기술로 멀어진 거리를,<br>디자인으로 다시 좁힙니다.','Closing the distance<br>technology created.')}</h1>
+ <div class="split" style="margin-top:clamp(40px,5vw,72px)"><p class="fill" style="margin:0;font-size:clamp(22px,2.2vw,30px);line-height:1.45;font-weight:600">${t('과학을 공부하며 기술이 사람을 이어 주는 만큼, 각자의 화면 속에 머물게도 한다는 걸 봤어요. 그 거리를 좁히는 힘이 예술과 디자인에 있다고 믿어요.','Studying science, I saw that technology connects people, and also keeps each of us inside our own screen. I believe art and design have the power to close that distance.')}</p><p style="margin:0;color:var(--mute)">${t('작품을 통해 작가와 교감하는 순간, 사람은 익숙한 틀에서 벗어나 자신을 다시 찾아요. 서로 다른 삶의 결을 이해하게 되고, 정해진 답을 넘어서는 상상을 하게 돼요. 마주는 그 만남이 화면에서도 일어나도록 설계합니다.','When we connect with an artist through their work, we step outside the familiar and find ourselves again. We understand lives unlike our own and imagine beyond fixed answers. maju designs for that encounter to happen on a screen, too.')}</p></div>
+</div></section>
+<section style="padding-top:0"><div class="wrap" style="border-top:2px solid var(--ink);padding-top:clamp(56px,8vw,120px)">
+ <p class="label">${t('이름 이야기','The name')}</p>
+ <h2 class="h2">${t('마주,<br>서로를 정면으로 바라보다.','maju (마주),<br>to face one another.')}</h2>
+ <p style="max-width:720px;margin:24px 0 0;color:var(--mute);font-size:19px">${t('화면은 대개 사람을 화면 쪽으로만 보게 해요. 마주라는 이름에는 그 화면 너머의 사람을, 작품을, 브랜드를 정면으로 보게 하고 싶다는 바람을 담았어요. 영어로는 소문자 maju. 크게 외치기보다 조용히 다가가는 이름이 되길 바랐어요.','Screens usually make us look only at the screen. In Korean, "maju" means facing each other, and the name carries a wish to look straight at the people, works and brands beyond it. Written in lowercase, it is a name that approaches quietly rather than shouts.')}</p>
+ <div class="namesec">
+  <div class="namelogo"><svg id="bigmark" class="apart" viewBox="0 10 440 290" role="img" aria-label="${t('번호 표시가 붙은 maju 로고','maju logo with numbered marks')}"><g fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"><path d="M20 200V150Q20 120 50 120Q80 120 80 150V200M80 150Q80 120 110 120Q140 120 140 150V200"/><circle cx="210" cy="160" r="40"/><path d="M250 120V200"/><path d="M300 120V215Q300 250 268 250"/><path d="M350 120V170Q350 200 380 200Q410 200 410 170V120V200"/></g><circle class="dot dl" cx="258" cy="86" r="11" fill="#ff5a36"/><circle class="dot dr" cx="292" cy="86" r="11" fill="#ff5a36"/><g class="mk"><circle cx="330" cy="62" r="13"/><text x="330" y="67">1</text><circle cx="275" cy="40" r="13"/><text x="275" y="45">2</text><circle cx="232" cy="268" r="13"/><text x="232" y="273">3</text><circle cx="80" cy="236" r="13"/><text x="80" y="241">4</text></g></svg></div>
+  <div class="namelist">${NL.map((n,k)=>{const v=t(n[0],n[1]);return `<div><i>${k+1}</i><div><h3>${v[0]}</h3><p>${v[1]}</p></div></div>`}).join('')}</div>
+ </div>
+</div></section>
+${PR.map(([ko,en,id,txt,ap])=>`<div class="wrap principle">
+ <div class="split" style="align-items:end"><h2 class="word">${t(ko[0],en[0])}<i>.</i></h2><div><p style="font-family:'Gothic A1',sans-serif;font-weight:800;font-size:clamp(24px,2.4vw,32px);margin:0 0 16px;letter-spacing:-.03em">${t(ko[0]+ko[1],en[1])}.</p><p style="margin:0;color:var(--mute)">${x(txt)}</p></div></div>
+ <a class="applied" href="#work-${id}" data-view style="text-decoration:none">${img(g(id))}<div><p class="label" style="margin-bottom:10px">${t('적용 장면','In practice')} · ${nm(g(id))}</p><p style="color:var(--ink);font-size:clamp(18px,1.6vw,21px)">${x(ap)}</p></div></a>
+</div>`).join('')}
+<section class="on-dark"><div class="wrap">
+ <p class="label">${t('왜 작은 브랜드인가','Why small brands')}</p>
+ <h2 class="h2" style="max-width:1000px;margin-bottom:clamp(36px,5vw,64px)">${t('작은 브랜드가 많아질수록,<br>세상의 목소리는 다양해져요.','The more small brands there are,<br>the more voices the world has.')}</h2>
+ <div class="fields">${[[['갤러리 · 예술','작가의 과정과 작품을 함께 보여주는 전시 아카이브와 작품 페이지.','전시가 바뀔 때마다 새 페이지'],['Galleries & art','Exhibition archives and artwork pages that show the process alongside the work.','A new page for every exhibition']],[['패션 · 의류','룩북과 컬렉션을 브랜드의 목소리로 보여주는 사이트.','시즌마다 신상품 업데이트'],['Fashion','Lookbooks and collections told in the brand\'s own voice.','New arrivals every season']],[['공간 · 건축 · 조명','빛과 재료, 공간의 분위기를 움직임으로 전하는 사이트.','프로젝트가 쌓이는 포트폴리오'],['Space, architecture & lighting','Sites that carry light, material and atmosphere through motion.','A portfolio that grows with each project']]].map(f=>{const v=t(f[0],f[1]);return `<div><h3>${v[0]}</h3><p>${v[1]}</p><b>${v[2]}</b></div>`}).join('')}</div>
+</div></section>
+${band(t('그 이야기를<br>함께 찾아요.','Let\'s find<br>that story together.'),t('큰 디자인팀이 없는 작가, 동네 갤러리, 작은 옷 브랜드의 이야기를 세상에 닿게 하는 것. 그게 마주가 하는 일이에요.','Helping artists, neighbourhood galleries and small clothing brands without a design team reach the world. That is what maju does.'),'#ask',t('의뢰하기','Start a project'))}`},
+
+ask:()=>`
+<section><div class="wrap">
+ <p class="label">${t('의뢰하기','Start a project')}</p>
+ <h1 class="mega" style="font-size:clamp(42px,7vw,108px)">${t('미팅 대신,<br>충분한 비대면 브리핑으로.','No meetings.<br>Clear remote briefings.')}</h1>
+ <p style="color:var(--mute);max-width:640px;margin:28px 0 0;font-size:19px">${t('사전 질문지와 단계마다 보내 드리는 브리핑 문서·영상으로 진행해요. 바쁜 대표님도 편한 시간에 확인하고 의견을 주시면 돼요.','We work through a questionnaire and briefing documents or short videos at each stage. Even busy owners can review and reply whenever it suits them.')}</p>
+</div></section>
+<section style="padding-top:0"><div class="wrap">
+ <p class="label">${t('진행 과정','Process')}</p>
+ <div class="steps">${[[['개요','질문지로 목표와 범위 정하기'],['Overview','Goals and scope, via the questionnaire']],[['리서치','후기·리뷰에서 손님의 말 모으기'],['Research','Customer words from reviews and comments']],[['인사이트','핵심 메시지 한 줄'],['Insight','One core message']],[['UX/UI','구조와 화면 시안'],['UX/UI','Structure and screen drafts']],[['페이지','웹·모바일 완성과 오픈'],['Pages','Desktop and mobile, built and launched']]].map(s=>{const v=t(s[0],s[1]);return `<div><b>${v[0]}</b><span>${v[1]}</span></div>`}).join('')}</div>
+</div></section>
+<section style="padding-top:0"><div class="wrap">
+ <p class="label">${t('패키지','Packages')}</p>
+ <div class="plans">${[
+  [['라이트','45만 원','처음 홈페이지가 필요한 작은 가게',['메인 + 서브 3페이지','사전 질문지로 진행','시안 1안, 수정 4회','7~10일']],['Light','KRW 450,000','For a small shop that needs its first website',['Home + 3 sub-pages','Run through the questionnaire','1 design draft, 4 revisions','7–10 days']]],
+  [['스탠다드','85만 원','브랜드를 제대로 보여주고 싶은 곳',['메인 + 서브 5~7페이지','질문지 + 비대면 브리핑','시안 2안 + 시그니처 인터랙션','2~3주']],['Standard','KRW 850,000','For brands ready to show who they are',['Home + 5–7 sub-pages','Questionnaire + remote briefings','2 design drafts + a signature interaction','2–3 weeks']]],
+  [['프리미엄','125만 원','전시·시즌마다 새 이야기가 필요한 곳',['맞춤 페이지와 기능','후기·고객 리서치 포함','맞춤 인터랙션 + 관리 도구','4~6주']],['Premium','KRW 1,250,000','For places with a new story every show or season',['Custom pages and features','Review and customer research','Custom interactions + admin tools','4–6 weeks']]]
+ ].map((pp,i)=>{const p=t(pp[0],pp[1]);return `<div class="plan${i===1?' pick':''}"><h3 style="font-size:24px">${p[0]}</h3><span class="price">${p[1]}</span><p class="m">${p[2]}</p><ul>${p[3].map(y=>`<li>${y}</li>`).join('')}</ul><a class="btn" style="margin-top:auto;justify-content:space-between" href="${FORM}#${['light','standard','premium'][i]}">${t(p[0]+' 질문지 작성하기','Start the '+p[0]+' questionnaire')} <span aria-hidden="true">→</span></a></div>`}).join('')}</div>
+ <p style="color:var(--mute);margin-top:16px;font-size:15px">${t('플랜마다 질문지가 조금씩 달라요. 라이트는 디자인을 얼마나 맡기실지, 스탠다드는 브리핑 방식을, 프리미엄은 손님 리서치와 필요한 기능까지 여쭤봐요.','Each plan has its own questionnaire: Light asks how much design you\'ll leave to me, Standard asks how you like briefings, and Premium adds customer research and features. The questionnaire is currently in Korean.')}</p>
+ <p style="color:var(--mute);margin-top:24px">${t('신상품이나 새 전시가 생길 때마다 페이지를 업데이트하는 <b style="color:var(--ink)">시즌 관리 플랜</b>도 있어요. 비용은 문의해 주세요.','There is also a <b style="color:var(--ink)">season care plan</b> that updates pages for each new collection or exhibition. Ask for pricing.')}</p>
+</div></section>
+${band(t('15분이면<br>시작할 수 있어요.','It takes<br>15 minutes to start.'),t('정답은 없어요. 말하듯 편하게 써 주시면, 2~3일 안에 방향 제안과 첫 화면 시안을 보내 드려요.','There are no right answers. Write the way you\'d talk, and within 2–3 days you\'ll get a proposed direction and a first screen draft.'),FORM,t('사전 질문지 작성하기','Open the questionnaire'))}`
+};
+
+const app=document.getElementById('app'),wipe=document.getElementById('wipe'),view=document.getElementById('view');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const NAMES={home:['홈','Home'],work:['작업','Work'],think:['생각','Thinking'],ask:['의뢰하기','Start a project']};
+function route(){const h=location.hash.slice(1)||'home';if(h.startsWith('work-')){const w=W.find(y=>'work-'+y.id===h);if(w)return['work',()=>P.case(w),nm(w)]}return NAMES[h]?[h,P[h],x(NAMES[h])]:['home',P.home,x(NAMES.home)]}
+function chrome(){document.documentElement.lang=lang;document.querySelectorAll('nav.top a').forEach(a=>a.textContent=x(NAMES[a.dataset.r]));
+ document.querySelectorAll('#lang b').forEach(b=>b.classList.toggle('on',b.dataset.l===lang));
+ document.getElementById('logoLink').setAttribute('aria-label',t('마주 홈으로','maju home'));view.textContent=t('보기','View');
+ document.getElementById('foot1').textContent=t('© 2026 STUDIO MAJU · 1인 웹디자인 스튜디오','© 2026 STUDIO MAJU · One-person web design studio');
+ document.getElementById('foot2').textContent=t('모든 작업은 가상 브랜드 콘셉트입니다','All projects are fictional brand concepts')}
+function paint(keep){const[k,fn,tt]=route();chrome();app.innerHTML=`<div class="page">${fn()}</div>`;document.title=tt+(lang==='en'?' · maju studio':' · 마주 스튜디오');
+ document.querySelectorAll('nav.top a').forEach(a=>a.setAttribute('aria-current',a.dataset.r===k?'page':'false'));if(!keep)window.scrollTo(0,0);wire()}
+document.getElementById('lang').onclick=()=>{lang=lang==='ko'?'en':'ko';try{localStorage.setItem('maju-lang',lang)}catch(e){}paint(true)};
+let first=true;
+function go(){if(first||reduce){first=false;paint();return}
+ wipe.className='';void wipe.offsetWidth;wipe.className='in';setTimeout(()=>{paint();wipe.className='out';setTimeout(()=>wipe.className='',500)},400)}
+
+// 흩어진 작업 → 마주하며 정렬
+const S=[[.60,.10,-9,1],[.80,.38,11,.8],[.68,.64,-11,1],[.86,.74,7,.85],[.74,.03,15,.7],[.40,.86,9,.75],[.95,.12,-6,.7]];
+const clamp=v=>Math.max(0,Math.min(1,v)),ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+let deck=[],stage=null,hero=null,endcap=null,L=[],fills=[],expand=null;
+function layoutDeck(){if(!deck.length)return;const st=stage.querySelector('.stagestick'),Wd=st.clientWidth,Hd=st.clientHeight,n=deck.length,wide=Wd>900,cols=wide?4:2,rows=Math.ceil(n/cols),gap=wide?24:12,pad=Math.max(Wd*.04,16),capH=30;
+ let cw=(Math.min(Wd,1360)-2*pad-gap*(cols-1))/cols,ch=cw*505/800;const avail=Hd*(wide?.6:.56);if(rows*(ch+capH)+(rows-1)*gap>avail){ch=(avail-(rows-1)*gap)/rows-capH;cw=ch*800/505}
+ const sw=Math.max(130,Math.min(250,Wd*.17)),top=Hd*(wide?.1:.16);
+ L=deck.map((d,i)=>{const r=Math.floor(i/cols),c=i%cols,inRow=Math.min(cols,n-r*cols),x0=(Wd-(inRow*cw+(inRow-1)*gap))/2,s=S[i%S.length];d.style.width=cw+'px';
+  return{sx:s[0]*Wd-sw*s[3]/2,sy:s[1]*Hd,sr:s[2],ss:sw*s[3]/cw,ex:x0+c*(cw+gap),ey:top+r*(ch+capH+gap)}})}
+function onScroll(){
+ if(stage&&L.length){const r=stage.getBoundingClientRect(),p=reduce?0:clamp(-r.top/(r.height-innerHeight));
+  deck.forEach((d,i)=>{const l=L[i],e=ease(clamp((p-.08-i*.035)/.55));d.style.transform=`translate(${l.sx+(l.ex-l.sx)*e}px,${l.sy+(l.ey-l.sy)*e}px) rotate(${l.sr*(1-e)}deg) scale(${l.ss+(1-l.ss)*e})`});
+  const h=clamp(p/.3);hero.style.opacity=1-h;hero.style.transform=`translateY(${-h*60}px)`;const c=clamp((p-.72)/.15);endcap.style.opacity=c;endcap.classList.toggle('on',c>.5);deck.forEach(d=>d.querySelector('.cap').style.opacity=c)}
+ fills.forEach(f=>{const r=f.getBoundingClientRect(),p=clamp((innerHeight*.9-r.top)/(innerHeight*.55)),k=Math.round(p*f._w.length);f._w.forEach((s,j)=>s.classList.toggle('on',j<k))});
+ if(expand){const r=expand.getBoundingClientRect(),p=clamp(1-(r.top-innerHeight*.15)/(innerHeight*.6)),x=(1-p)*Math.max(4,1600/innerWidth);expand.style.clipPath=`inset(0 ${x}% 0 ${x}%)`}}
+let ticking=false;addEventListener('scroll',()=>{if(reduce||ticking)return;ticking=true;requestAnimationFrame(()=>{onScroll();ticking=false})},{passive:true});
+addEventListener('resize',()=>{layoutDeck();onScroll()});
+function wire(){
+ stage=document.getElementById('stagesec');deck=[...document.querySelectorAll('.dc')];hero=document.getElementById('herotext');endcap=document.getElementById('endcap');expand=document.getElementById('expand');
+ fills=[...document.querySelectorAll('.fill')];fills.forEach(f=>{f.innerHTML=f.textContent.trim().split(/\s+/).map(w=>`<span>${w}</span>`).join(' ');f._w=[...f.children]});
+ layoutDeck();onScroll();
+ document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{filter=b.dataset.f;document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',String(c===b)));
+  const box=document.getElementById('cards');box.innerHTML=W.filter(w=>filter==='전체'||w.f===filter).map((w,k)=>card(w,k)).join('');hover()});
+ hover()}
+function hover(){view.classList.remove('on');document.querySelectorAll('[data-view]').forEach(el=>{el.onmouseenter=()=>view.classList.add('on');el.onmouseleave=()=>view.classList.remove('on')})}
+if(!reduce&&matchMedia('(hover:hover)').matches)addEventListener('pointermove',e=>{view.style.left=e.clientX+'px';view.style.top=e.clientY+'px'});
+addEventListener('hashchange',go);
+go();
+setTimeout(()=>document.getElementById('mark').classList.remove('apart'),300);
+addEventListener('hashchange',()=>setTimeout(()=>{const b=document.getElementById('bigmark');if(b)b.classList.remove('apart')},900));
+if(location.hash==='#think')setTimeout(()=>{const b=document.getElementById('bigmark');if(b)b.classList.remove('apart')},500);
+}
+</script>
+
+</body>
+</html>
