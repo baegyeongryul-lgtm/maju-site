@@ -197,6 +197,63 @@ html[lang=en] .wel b{font-family:Figtree,sans-serif;font-weight:800}
 .plan ul{margin:0;padding-left:18px}.plan .m{opacity:.75;font-size:15px}
 .plan .btn{--fg:#121212;--bg:#fff;margin-top:auto;font-size:16px}
 .plan.pick .btn{--bg:#ff5a36}
+/* slideshow */
+.ss .ssv{position:relative;aspect-ratio:1280/808;background:#d9d6cf;overflow:hidden}
+.ss .ssv img{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;object-fit:cover;object-position:top;opacity:0;transition:opacity .9s ease}
+.ss .ssv img.on{opacity:1}
+.ssd{display:flex;gap:2px;justify-content:center;padding:4px;background:#e9e7e2}
+.ssd button{width:36px;height:36px;border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center}
+.ssd button::after{content:"";width:9px;height:9px;border-radius:5px;background:#9a978f;transition:width .3s,background .3s}
+.ssd button[aria-current=true]::after{background:#121212;width:24px}
+/* process */
+.proc{list-style:none;margin:0;padding:0;border-top:2px solid currentColor}
+.pstep{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:16px 48px;padding:clamp(28px,3.4vw,48px) 0;border-bottom:1px solid color-mix(in srgb,currentColor 25%,transparent)}
+.pno em{font:400 60px/1 "Instrument Serif",serif;font-style:italic;display:block;margin-bottom:6px}
+.pno b{font-family:"Gothic A1",sans-serif;font-weight:900;font-size:22px;letter-spacing:-.02em}
+.pbody .big{font-size:clamp(21px,2.1vw,29px);line-height:1.45;font-weight:600;margin-bottom:20px;max-width:30em}
+.pbody dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px 36px;margin:0}
+.pbody dd{margin:0}
+.sub,.pbody dt{font:800 13px/1.4 Figtree,"Gothic A1",sans-serif;letter-spacing:.06em;text-transform:uppercase;opacity:.65;margin-bottom:10px}
+.quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px}
+.quotes q{display:block;background:#fff;color:#121212;padding:22px 24px;font:500 19px/1.5 Hahmlet,serif;letter-spacing:-.01em}
+.note{font-size:14px;opacity:.7;margin-top:14px;max-width:48em}
+.ins{font-size:clamp(28px,3.4vw,50px);line-height:1.3;margin-bottom:18px;max-width:18em;word-break:keep-all}
+.pages{display:flex;flex-wrap:wrap;gap:8px}
+.pages span{border:1.5px solid currentColor;padding:8px 14px;font-weight:600;font-size:15px}
+.pbody .choices{margin-top:36px}
+@media(max-width:760px){.pstep{grid-template-columns:minmax(0,1fr)}}
+/* brand kit */
+.kit{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(32px,5vw,80px)}
+.spec{border-top:1px solid color-mix(in srgb,currentColor 25%,transparent);padding:18px 0 22px}
+.spec p{font-size:clamp(28px,3.2vw,46px);line-height:1.25;margin-bottom:10px;word-break:keep-all}
+.spec span{font-size:14px;opacity:.75}
+.swk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.swc{aspect-ratio:1;border:1px solid #0002;cursor:pointer;display:flex;align-items:flex-end;padding:10px;font:700 13px Figtree,sans-serif}
+.tone{display:flex;flex-wrap:wrap;gap:8px}
+.tone span{background:var(--fg);color:var(--bg);padding:9px 16px;font-weight:700}
+/* seven voices */
+.vtabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.vtabs button{font:800 15px Figtree,"Gothic A1",sans-serif;min-height:44px;padding:0 16px;border:2px solid currentColor;background:transparent;color:inherit;cursor:pointer}
+.vtabs button[aria-selected=true]{background:var(--fg);color:var(--bg)}
+.vstage{box-shadow:0 0 0 1px rgba(127,127,127,.25);background:var(--vb);color:var(--vf);min-height:clamp(360px,44vw,560px);padding:clamp(28px,4vw,64px);display:flex;flex-direction:column;justify-content:space-between;gap:36px;transition:background-color .6s,color .6s;overflow:hidden}
+.vtop{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,3vw,48px);align-items:start}
+.vimg{display:block;box-shadow:0 24px 48px -24px rgba(0,0,0,.5);animation:rise .8s .2s cubic-bezier(.2,.8,.2,1) both}.vimg img{width:100%;height:auto}
+@media(max-width:760px){.vtop{grid-template-columns:minmax(0,1fr)}.vimg{max-width:70%}.vmeta{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.vline{font-size:clamp(30px,4.2vw,66px);line-height:1.22;letter-spacing:-.02em;word-break:keep-all;max-width:20em}
+.vline em{font-style:italic;color:var(--va)}
+.vline b{color:var(--va);font-weight:inherit}
+.vline .k{display:block;font-family:"Pretendard Variable",Pretendard,"IBM Plex Sans KR",sans-serif;font-weight:500;font-style:normal;font-size:max(17px,.36em);letter-spacing:0;line-height:1.5;margin-top:.7em;opacity:.85}
+.vline.fx-punch{font-size:clamp(52px,8vw,128px);line-height:.98;letter-spacing:0}
+.vmeta{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:14px 24px;font-size:14px;border-top:1px solid color-mix(in srgb,var(--vf) 30%,transparent);padding-top:16px}
+.vmeta b{display:block;font:800 12px Figtree,sans-serif;letter-spacing:.06em;text-transform:uppercase;opacity:.6;margin-bottom:4px}
+.vsw{display:flex;align-self:end}.vsw i{width:28px;height:28px;border:1px solid #0002}
+.fx-sail{animation:sail 1.2s cubic-bezier(.2,.8,.2,1) both}@keyframes sail{from{transform:translateX(-14%);opacity:0}}
+.fx-glow{animation:glow 2s ease both}@keyframes glow{from{opacity:.04;filter:blur(3px)}55%{opacity:.6}}
+.fx-space{animation:spc 2.2s cubic-bezier(.2,.8,.2,1) both}@keyframes spc{from{letter-spacing:-.12em;opacity:0}}
+.fx-swap{animation:rise .6s ease both}.fx-swap em{display:inline-block;animation:up .7s .6s cubic-bezier(.2,.8,.2,1) both}
+.fx-focus{animation:foc 1.5s ease both}@keyframes foc{from{filter:blur(16px);opacity:.25;transform:scale(1.05)}}
+.fx-step{animation:stp 1.8s steps(5) both}@keyframes stp{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.fx-punch{animation:pun .65s cubic-bezier(.3,1.5,.5,1) both}@keyframes pun{from{transform:scale(.55);opacity:0}}
 /* footer */
 footer{background:#121212;color:#f3efe7;padding-block:clamp(64px,8vw,120px) 32px;padding-bottom:max(32px,env(safe-area-inset-bottom,0px))}
 .slogan{font-size:clamp(52px,9.5vw,164px);line-height:1.08;margin-bottom:clamp(48px,6vw,96px)}
@@ -309,6 +366,86 @@ const CAPS=[
  {w:'gangeok',s:'gangeok-a',c:'blue',n:['일하는 과정을 단계별로','Show how the work gets done'],d:['결과 사진 다음에 "어떻게 일하는지"를 단계마다 보여줘요. 의뢰 전 신뢰를 쌓는 장치예요.','After the finished photos, each step of the process is shown. It builds trust before anyone gets in touch.']},
  {w:'reps',s:'reps-a',c:'blush',n:['첫 방문의 걱정을 먼저 덜어요','Ease the very first visit'],d:['나에게 맞는 출발점을 고르게 하고, 처음 오는 사람이 궁금한 걸 미리 풀어요. 수업, 클래스, 예약형 가게에 써요.','Visitors pick the right starting point, and first-timer questions are answered up front. For classes and booking-based shops.']}
 ];
+const BF={noto:"'Noto Sans KR','Pretendard Variable',sans-serif",serifkr:"'Noto Serif KR',Hahmlet,serif",pret:"'Pretendard Variable',Pretendard,'IBM Plex Sans KR',sans-serif",isans:"'Instrument Sans','Pretendard Variable',sans-serif",iserif:"'Instrument Serif',Georgia,serif",cond:"'Barlow Condensed','Arial Narrow',sans-serif",arial:"Arial,Helvetica,sans-serif"};
+const EXT={
+ haeon:{goal:['기업 화주가 망설임 없이 견적 요청까지 오게 하기','Get business shippers all the way to a quote request'],who:['수출입 물량을 맡길 곳을 찾는 제조·유통 기업 담당자','Manufacturing and retail staff looking for a forwarder'],
+  voice:[['우리 화물은 어떤 경로로 가나요?','Which route will our cargo take?'],['항만에서 창고까지 한 번에 맡길 수 있나요?','Can you take it from port to warehouse in one go?'],['견적은 얼마나 빨리 받을 수 있나요?','How fast can we get a quote?']],
+  insight:['화주는 회사 소개보다 "내 화물이 가는 길"을 먼저 보고 싶어 한다.','Shippers want to see their cargo\'s route before the company profile.'],
+  pages:[['운송 서비스','Services'],['산업별 솔루션','Industries'],['네트워크','Network'],['프로젝트','Projects'],['견적 요청','Quote request']],
+  tone:[['믿음직함','Reliable'],['넓은 시야','Wide view'],['차분함','Calm']],
+  fonts:[['Noto Sans KR','제목 · 굵기 750','Headings · weight 750',BF.noto,750,'','바다를 건너, 비즈니스를 잇다.'],['Pretendard','본문','Body text',BF.pret,500,'','해상운송부터 항만·내륙운송·보관까지.']],
+  shots:[['haeon-a','스크롤하면 배가 세 장면을 지나가요. 지금은 세 번째 장면, "다음 연결까지".','Scrolling carries the ship through three scenes. This is the third: "to the next connection".'],['haeon-b','지구본을 끌어 돌리고, 아시아·북미·유럽 항로를 직접 골라요.','Drag the globe and pick Asia, North America or Europe routes yourself.'],['haeon-2','운송 서비스 네 가지를 큰 사진 한 장과 목록으로 정리했어요.','Four services, one large photo and a clear list.'],['haeon-3','"화물마다 다른 질문." 산업별로 필요한 물류를 네 갈래로 나눴어요.','"Every cargo asks something different." Four industry paths.']]},
+ ohu:{goal:['조명을 사진 한 장이 아니라 "켜진 저녁"으로 고르게 하기','Let people choose a lamp by the evening it makes, not by a photo'],who:['집과 작업실을 직접 꾸미는 30대, 인테리어 스타일리스트','People in their 30s furnishing homes and studios, and interior stylists'],
+  voice:[['켰을 때 빛 색은 어떤가요?','What colour is the light when it\'s on?'],['거실에 두면 너무 밝지 않을까요?','Won\'t it be too bright for a living room?'],['여러 개를 같이 두면 어울릴까요?','Will several of them work together?']],
+  insight:['사람들은 조명이 아니라, 그 조명이 켜진 시간을 산다.','People buy the hours a lamp lights, not the lamp.'],
+  pages:[['컬렉션','Collection'],['빛 체험','Light study'],['나의 셀렉션','My selection'],['스튜디오 이야기','Studio']],
+  tone:[['고요함','Quiet'],['정확함','Precise'],['따뜻함','Warm']],
+  fonts:[['한글 명조 (KoreanSerif)','제목','Headings',BF.serifkr,400,'','빛에도, 자리가 있다.'],['Instrument Sans','본문 · 영문','Body and Latin',BF.isans,400,'','Light, in good form.'],['Instrument Serif','영문 강조','Latin accents',BF.iserif,400,'italic','A composition of three.']],
+  shots:[['ohu-a','18:30, 해가 기울어 가는 저녁의 플레인 조명.','The Plane lamp at 18:30, as the sun goes down.'],['ohu-b','같은 조명을 22:00로. 시간만 바꿨는데 방의 공기가 달라져요.','The same lamp at 22:00. Only the time changed, and the room feels different.'],['ohu-c','쓰임별로 고르는 20개의 조명 컬렉션. 마음에 들면 "나의 셀렉션"에 담아요.','Twenty lamps sorted by use. Keep favourites in "my selection".']]},
+ gangeok:{goal:['의뢰하기 전에 "이 사람들과 일하면 어떨지"가 그려지게 하기','Let clients picture working with the studio before they get in touch'],who:['단독주택이나 작은 상업 공간을 짓거나 고치려는 건축주','People building or renovating a house or a small commercial space'],
+  voice:[['설계는 어떤 순서로 진행되나요?','In what order does the design happen?'],['단계마다 무엇을 받아 볼 수 있나요?','What do I receive at each step?'],['우리 땅에 맞는 집이 될까요?','Will it suit our plot?']],
+  insight:['건축주는 완성 사진보다 "일하는 방식"에서 믿음을 얻는다.','Clients trust the way of working more than the finished photos.'],
+  pages:[['프로젝트','Projects'],['설계 과정','Process'],['스튜디오','Studio'],['의뢰 안내','Enquiries']],
+  tone:[['절제','Restraint'],['재료감','Material'],['느림','Unhurried']],
+  fonts:[['Pretendard Light','제목 · 굵기 300','Headings · weight 300',BF.pret,300,'','장소의 결을 따라, 일상의 공간을 만듭니다.'],['Instrument Serif','영문 문장','Latin lines',BF.iserif,400,'italic','A place for everyday life.']],
+  shots:[['gangeok-a','설계 과정 네 단계 중 "방향을 세우기". 단계마다 의뢰인이 받는 것을 적었어요.','"Define", one of four process steps, each listing what the client receives.'],['gangeok-b','같은 공간, 다른 시간. 낮과 저녁의 빛을 탭으로 바꿔 비교해요.','Same space, different hours: tabs compare daylight and evening light.']]},
+ jegakgak:{goal:['상품 하나가 아니라 "입는 방식"을 팔기','Sell a way of dressing, not single items'],who:['단정하지만 나다운 옷을 찾는 20~30대','People in their 20s and 30s after neat clothes that still feel like them'],
+  voice:[['이 재킷엔 뭘 같이 입어야 하죠?','What do I wear with this jacket?'],['출근할 때도 입을 수 있을까요?','Can I wear it to work?'],['비슷한 체형은 어떻게 입었나요?','How did someone with my build wear it?']],
+  insight:['옷은 혼자 팔리지 않고, 조합으로 팔린다.','Clothes sell as combinations, not alone.'],
+  pages:[['컬렉션','Collection'],['스타일 노트','Style notes'],['우리의 시선','Our view'],['장바구니','Bag']],
+  tone:[['단정함','Neat'],['여유','Easy'],['나다움','Personal']],
+  fonts:[['Instrument Serif','제목 · 영문','Headings',BF.iserif,400,'','Every day, your way.'],['Pretendard','본문','Body text',BF.pret,500,'','단정한 일상, 나다운 조합.']],
+  shots:[['jegakgak-a','스타일 노트, "Worn your way." 48개 상품을 8가지 착장으로 묶었어요.','Style notes, "Worn your way.": 48 items grouped into 8 outfits.'],['jegakgak-b','착장 하나를 열면 그 안의 옷을 하나씩 살펴보고 바로 담을 수 있어요.','Open an outfit to browse each piece in it and add it straight away.']]},
+ optik:{goal:['사양표 대신 "어떻게 보고 싶은가"로 카메라를 고르게 하기','Help people choose a camera by how they want to see, not by specs'],who:['장비보다 사진 자체를 좋아하는 입문·중급 사진가','Beginner and intermediate photographers who love pictures more than gear'],
+  voice:[['이 렌즈로 찍으면 어떤 느낌이 나나요?','What does this lens feel like?'],['바디와 렌즈는 어떻게 조합하죠?','How do I pair a body and a lens?'],['사양 말고 결과물을 보고 싶어요','I want to see results, not specs']],
+  insight:['사람들은 장비가 아니라 시선을 고른다.','People choose a way of seeing, not a piece of gear.'],
+  pages:[['전시 첫 방','First room'],['아카이브','Archive'],['전시 이야기','About the show']],
+  tone:[['관찰','Observant'],['정밀함','Exact'],['여백','Spacious']],
+  fonts:[['Pretendard (Archive)','제목 · 굵기 550','Headings · weight 550',BF.pret,550,'','빛은 지나가도, 시선은 남는다.'],['Arial','영문 라벨','Latin labels',BF.arial,500,'','SONY / FULL-FRAME']],
+  shots:[['optik','PERSPECTIVE 글자 위로 카메라가 궤도를 돌아요. 끌거나 방향키로 넘겨 봐요.','Cameras orbit over the word PERSPECTIVE. Drag or use the arrow keys.'],['optik-b','"시선을 펼쳐보다." 카메라를 밀착 인화지처럼 펼쳐 놓은 아카이브.','"Spread out the view": cameras laid out like a contact sheet.'],['optik-c','"스펙을 넘어, 당신의 시선으로." 전시의 마지막 방.','"Beyond specs, toward your own view." The last room of the show.']]},
+ ieum:{goal:['바쁜 기업 고객이 흐름도 한 장으로 "무엇을 잇는 회사인지" 알게 하기','Let busy clients grasp what the firm connects from one flow diagram'],who:['생산 라인 자동화를 검토하는 공장장, 생산기술 담당자','Plant managers and production engineers looking at automation'],
+  voice:[['지금 있는 라인에 붙일 수 있나요?','Can it fit our existing line?'],['로봇, 검사, 이송을 따로 맡겨야 하나요?','Do we need separate vendors for robots, inspection and handling?'],['비슷한 업종 사례가 있나요?','Do you have cases in our industry?']],
+  insight:['고객이 사는 건 장비가 아니라, 멈추지 않는 라인이다.','Clients buy a line that never stops, not machines.'],
+  pages:[['솔루션','Solutions'],['적용 산업','Industries'],['기술·서비스','Technology'],['프로젝트','Projects'],['공정 상담','Consultation']],
+  tone:[['정확함','Exact'],['연결','Connected'],['현장감','On the floor']],
+  fonts:[['Pretendard','제목 · 굵기 530','Headings · weight 530',BF.pret,530,'','가능성을 잇고, 생산을 움직이다.'],['Instrument Sans','영문 라벨','Latin labels',BF.isans,500,'','ROBOTICS. VISION. CONTROL.']],
+  shots:[['ieum-a','투입 → 작업 → 검사 → 배출. 단계를 고르면 흐름도에서 그 장비가 강조돼요.','Input, work, inspect, output: choose a step and its machine is highlighted.'],['ieum-b','업종별 자동화 시나리오 세 가지를 한 줄씩 정리했어요.','Three automation scenarios by industry, one per row.']]},
+ reps:{goal:['처음 운동하는 사람이 겁먹지 않고 첫 수업을 신청하게 하기','Get beginners to book a first session without feeling intimidated'],who:['운동을 처음, 혹은 다시 시작하려는 20~40대 직장인','Office workers in their 20s to 40s starting or restarting exercise'],
+  voice:[['운동을 전혀 안 해 봤는데 괜찮을까요?','I\'ve never trained. Is that okay?'],['첫 수업에서는 뭘 하나요?','What happens in the first session?'],['나한테 맞는 프로그램은 뭔가요?','Which programme suits me?']],
+  insight:['초보자를 멈추게 하는 건 체력이 아니라, 첫 방문의 불안이다.','What stops beginners is not fitness but first-visit nerves.'],
+  pages:[['프로그램','Programmes'],['코칭 방식','Coaching'],['공간','Space'],['첫 세션 안내','First session']],
+  tone:[['단단함','Solid'],['격려','Encouraging'],['솔직함','Straight']],
+  fonts:[['RepsDisplay (컨덴스드 영문)','제목 · 영문 굵게','Latin headings',BF.cond,700,'','BUILT BY YOU.'],['Pretendard','본문','Body text',BF.pret,450,'','당신을 바꾸는 건, 당신이 쌓아온 한 번의 반복.']],
+  shots:[['reps-a','"YOUR GOAL. YOUR PROGRAM." 기초 · 근력 · 컨디셔닝 중 나의 출발점을 골라요.','"Your goal. Your program." Choose Foundation, Strength or Conditioning.'],['reps-b','"대충 채운 횟수보다, 이유 있는 한 번." 코칭의 세 가지 기준.','"One rep with a reason beats many done carelessly." Three coaching standards.'],['reps-c','"MAKE YOUR MOVE." 마지막 화면은 첫 세션 안내로 이어져요.','"MAKE YOUR MOVE." The last screen leads to the first-session guide.']]}
+};
+W.forEach(w=>{const e=EXT[w.id];if(e)w.shots=e.shots});
+const VO=[
+ {w:'haeon',fx:'sail',f:BF.noto,wt:750,ko:'새 시즌, 새 항로.<br>화물의 다음 여정을 지금 설계하세요.',en:'New season, new routes.<br>Plan your cargo\'s next journey now.',m:['스크롤하듯 옆으로 밀려 들어와요','Slides in like a ship'],bg:'#102e37',fg:'#eaf1ee',ac:'#2f6fd8'},
+ {w:'ohu',fx:'glow',f:BF.serifkr,wt:400,ko:'해가 길어졌어요.<br>오후의 빛을 다시 고를 시간.',en:'The days are longer.<br>Time to choose your afternoon light again.',m:['어둠에서 천천히 밝아져요','Brightens slowly out of the dark'],bg:'#f8f8f3',fg:'#22211f',ac:'#c8452f'},
+ {w:'gangeok',fx:'space',f:BF.pret,wt:300,ko:'계절이 바뀌면,<br>같은 마당도 다른 공간이 됩니다.',en:'When the season turns,<br>the same courtyard becomes another place.',m:['글자 사이가 천천히 벌어져요','Letters ease apart'],bg:'#302a23',fg:'#efe9df',ac:'#b89a6e'},
+ {w:'jegakgak',fx:'swap',f:BF.iserif,wt:400,ko:'New season, <em>your way.</em><br><span class="k">새 시즌에도, 입는 방식은 제각각.</span>',en:'New season, <em>your way.</em><br><span class="k">Everyone still wears it their own way.</span>',m:['단어가 하나씩 갈아입듯 바뀌어요','Words change like outfits'],bg:'#f6f5f1',fg:'#1d1d1b',ac:'#26305a'},
+ {w:'optik',fx:'focus',f:BF.pret,wt:600,ko:'빛은 바뀌어도, 시선은 남는다.<br>새 컬렉션을 펼쳐 보세요.',en:'The light changes. The view remains.<br>Open the new collection.',m:['흐릿했다가 초점이 맞아요','Pulls into focus like a lens'],bg:'#e9edf1',fg:'#1a1f26',ac:'#d9542b'},
+ {w:'ieum',fx:'step',f:BF.pret,wt:560,ko:'투입, 가동, 검사.<br>새 라인이 멈추지 않고 이어집니다.',en:'Input, run, inspect.<br>The new line keeps moving.',m:['공정처럼 한 단계씩 켜져요','Lights up step by step, like a line'],bg:'#16181a',fg:'#f3f3ee',ac:'#e2572b'},
+ {w:'reps',fx:'punch',f:BF.cond,wt:700,ko:'NEW SEASON.<br><b>ONE MORE REP.</b><span class="k">새 시즌, 오늘의 한 번부터.</span>',en:'NEW SEASON.<br><b>ONE MORE REP.</b><span class="k">Start with today\'s one.</span>',m:['한 번에 힘 있게 튀어나와요','Punches in at full strength'],bg:'#131512',fg:'#eef2e8',ac:'#c6f432'}
+];
+let vi=0,vtimer=null,fontsIn=false;
+function brandFonts(){if(fontsIn)return;fontsIn=true;for(const h of['https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Instrument+Sans:wght@400;500&family=Noto+Sans+KR:wght@500;700;800&family=Noto+Serif+KR:wght@400;600&display=swap','https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css']){const l=document.createElement('link');l.rel='stylesheet';l.href=h;document.head.appendChild(l)}}
+const voices=()=>`<div class="vo" id="vo"><div class="vtabs" role="tablist" aria-label="${t('브랜드 고르기','Choose a brand')}">${VO.map((v,i)=>`<button role="tab" id="vt${i}" aria-selected="${i===vi}" aria-controls="vstage" tabindex="${i===vi?0:-1}" data-v="${i}">${nm(G(v.w))}</button>`).join('')}</div><div class="vstage" id="vstage" role="tabpanel" aria-live="polite"></div></div>`;
+function vpaint(i,user){const v=VO[i],w=G(v.w),st=document.getElementById('vstage');if(!st)return;vi=i;
+ document.querySelectorAll('.vtabs button').forEach((b,k)=>{b.setAttribute('aria-selected',String(k===i));b.tabIndex=k===i?0:-1});
+ st.style.cssText=`--vb:${v.bg};--vf:${v.fg};--va:${v.ac}`;
+ st.innerHTML=`<div class="vtop"><p class="vline fx-${v.fx}" style="font-family:${v.f};font-weight:${v.wt}">${t(v.ko,v.en)}</p><a class="vimg" href="#work-${w.id}" aria-label="${t(w.name+' 작업 보기','See '+w.en)}"><img src="img/${w.id}.jpg" alt="" width="1280" height="808"></a></div>
+ <div class="vmeta"><div><b>${t('브랜드','Brand')}</b><a href="#work-${w.id}">${nm(w)} · ${x(w.kind)} →</a></div><div><b>${t('글꼴','Type')}</b>${EXT[w.id].fonts[0][0]}</div><div><b>${t('움직임','Motion')}</b>${x(v.m)}</div><div><b>${t('말투','Tone')}</b>${EXT[w.id].tone.map(x).join(' · ')}</div><div class="vsw">${w.pal.map(c=>`<i style="background:${c}"></i>`).join('')}</div></div>`;
+ if(user){clearInterval(vtimer);vtimer=null}}
+function vwire(){const vo=document.getElementById('vo');clearInterval(vtimer);if(!vo)return;brandFonts();vpaint(vi);
+ vo.querySelectorAll('.vtabs button').forEach(b=>{b.onclick=()=>vpaint(+b.dataset.v,true);b.onkeydown=e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){e.preventDefault();const n=(vi+d+VO.length)%VO.length;vpaint(n,true);document.getElementById('vt'+n).focus()}}});
+ if(!reduce)vtimer=setInterval(()=>{if(document.hidden||vo.matches(':hover,:focus-within'))return;vpaint((vi+1)%VO.length)},4200)}
+let stimer=null;
+function swire(){clearInterval(stimer);const ss=document.getElementById('ss');if(!ss)return;brandFonts();const ims=[...ss.querySelectorAll('img')],dots=[...ss.querySelectorAll('.ssd button')];let k=0;
+ const show=n=>{k=n;ims.forEach((im,j)=>im.classList.toggle('on',j===n));dots.forEach((d,j)=>d.setAttribute('aria-current',String(j===n)))};
+ dots.forEach((d,j)=>d.onclick=()=>{show(j);clearInterval(stimer)});
+ if(!reduce)stimer=setInterval(()=>{if(document.hidden||ss.matches(':hover,:focus-within'))return;show((k+1)%ims.length)},3600);
+ document.querySelectorAll('.swc').forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(b.dataset.c);b.querySelector('small').textContent=t('복사했어요','Copied')}catch(e){b.querySelector('small').textContent=t('직접 선택해 주세요','Select it manually')}setTimeout(()=>b.querySelector('small').textContent=b.dataset.c,1600)})}
 const josa=w=>{const c=w.charCodeAt(w.length-1)-0xAC00;return c>=0&&c<11172&&c%28?'을':'를'};
 const ROT=[[['갤러리','전시 아카이브'],['galleries','exhibition archives'],'coral'],[['패션 브랜드','룩북'],['fashion brands','lookbooks'],'coral'],[['조명 스튜디오','빛 체험'],['lighting studios','light studies'],'coral'],[['운동 스튜디오','첫 수업 안내'],['training studios','first-session guides'],'coral'],[['건축사무소','설계 과정 기록'],['architects','process records'],'coral'],[['물류 회사','항해하는 스크롤'],['logistics firms','voyage scroll stories'],'coral']];
 let rotI=0,rotTimer=null;
@@ -332,6 +469,9 @@ ${sec('ink',`<h2 class="d giant" style="color:#8f8c86"><span class="fx lift" dat
 ${sec('paper',`<div class="we"><div><h2 class="d">${t('마주는','maju can')}</h2><div class="wel" id="wel">${CAPS.map((c,i)=>`<a href="#work-${c.w}" data-i="${i}" data-view><b>${x(c.n)}</b><small>${nm(G(c.w))} →</small><img class="mth" src="img/${c.s}.jpg" alt="" loading="lazy"></a>`).join('')}</div>
  <div style="margin-top:32px"><a class="btn" href="#can">${t('할 수 있는 것 자세히','All capabilities')}<span aria-hidden="true">→</span></a></div></div>
  <div class="wefig" aria-hidden="true"><figure class="bf"><div class="bfb"><i></i><i></i><i></i><span id="wefh">${host(G(CAPS[0].w).url)}</span></div><img id="wefi" src="img/${CAPS[0].s}.jpg" alt=""></figure><p class="i" id="wefc" style="font-size:24px;margin-top:14px">${t('실제 화면','Live screen')} · ${nm(G(CAPS[0].w))}</p></div></div>`)}
+${sec('ink',`<p class="lab">${t('같은 소식, 일곱 개의 목소리','One message, seven voices')}</p>
+ <div class="two" style="align-items:end;margin-bottom:clamp(28px,4vw,48px)"><h2 class="d" style="font-size:clamp(36px,5vw,80px)">${t('브랜드마다 <span class="s">글꼴도, 말투도,</span> 움직임도 달라요.','Each brand gets its own <span class="s">type, tone</span> and motion.')}</h2><p style="font-size:clamp(17px,1.4vw,20px);max-width:30em">${t('"새 시즌이 시작됐어요"라는 같은 소식을 마주가 만든 일곱 브랜드는 이렇게 다르게 전해요. 브랜드를 눌러 바꿔 보세요.','The same news, "a new season has started", told seven ways by the seven brands maju designed. Press a brand to switch.')}</p></div>
+ ${voices()}`)}
 ${sec('blue',`<p class="lab">${t('숫자로 보는 마주','maju in numbers')}</p><h2 class="s" style="font-size:clamp(40px,6vw,96px);margin-bottom:clamp(40px,5vw,72px)">${t('작게 시작해서, <span class="i">끝까지.</span>','Small start, <span class="i">all the way.</span>')}</h2>
  <div class="stats">${[[W.length,['개','sites'],['브랜드 사이트를 직접 기획하고 만들었어요','planned and built from scratch']],['1',['명','person'],['이 기획부터 디자인, 개발까지 맡아요','handles strategy, design and code']],['15',['분','min'],['이면 사전 질문지로 의뢰를 시작해요','is all the questionnaire takes to start']],['2–3',['일','days'],['안에 방향 제안과 첫 화면 시안을 보내요','to a proposed direction and first screen']]].map(s=>`<div><b class="g">${s[0]}<small>${x(s[1])}</small></b><span>${x(s[2])}</span></div>`).join('')}</div>`)}
 ${sec('blush',`<p class="lab">${t('마주의 생각','How maju thinks')}</p>
@@ -346,27 +486,40 @@ ${sec('ink',`<h1 class="d giant" style="color:#8f8c86"><span class="fx lift" dat
  <div class="wg" id="cards">${W.filter(w=>filter==='전체'||w.f===filter).map(card).join('')}</div>`)}
 ${cta('blush',t('다음 작업은<br>당신의 브랜드.','The next project<br>could be yours.'),t('사전 질문지에 "손님이 꼭 경험했으면 하는 한 장면"을 적어 주세요. 그 장면에서 사이트가 시작돼요.','Tell me in the questionnaire the one moment you want visitors to experience. That is where the site begins.'),'#ask',t('의뢰하기','Start a project'))}`,
 
-case:w=>{const n=W[(W.indexOf(w)+1)%W.length],k=W.indexOf(w);return `
+case:w=>{const n=W[(W.indexOf(w)+1)%W.length],k=W.indexOf(w),e=EXT[w.id],F0=e.fonts[0],dark=c=>{const v=parseInt(c.slice(1),16);return((v>>16)*299+((v>>8)&255)*587+(v&255)*114)/1000<140};
+ const slides=[[w.id,t('사이트 첫 화면','The first screen')],...w.shots.filter(s=>s[0]!==w.id).map(s=>[s[0],t(s[1],s[2])])];
+ const step=(no,ko,en,body)=>`<li class="pstep"><div class="pno"><em>${no}</em><b>${t(ko,en)}</b></div><div class="pbody">${body}</div></li>`;
+ return `
 ${sec(w.pal.slice(0,2),`<p class="lab"><a href="#work" style="text-decoration:none">← ${t('작업','Work')}</a>&nbsp;· ${String(k+1).padStart(2,'0')} / ${String(W.length).padStart(2,'0')}</p>
- <h1><b class="d">${w.name}</b><span class="i l">${w.en}</span></h1>
- <p class="s head">${x(w.head)}</p>
- <div class="facts"><div><b>${t('업종','Industry')}</b>${x(w.kind)}</div><div><b>${t('역할','Role')}</b>${t('기획 · 디자인 · 개발 (1인)','Strategy · design · code (solo)')}</div><div><b>${t('성격','Type')}</b>${t('가상 브랜드 콘셉트','Fictional brand concept')}</div></div>`,'ch')}
-<div class="shotwrap f" style="--bg:${w.pal[0]};--fg:${w.pal[1]};padding-top:0" data-b="${w.pal[0]}" data-c="${w.pal[1]}"><div class="w"><div class="expand" id="expand">${frame(w,w.id,'',1)}</div>
- <p style="margin-top:16px;font-size:15px">${t('사이트의 첫 화면. 아래에서 이 브랜드에서 무엇을 고려했는지 이어서 볼 수 있어요.','The site\'s first screen. Below: what was considered for this brand.')}</p></div></div>
-${sec('paper',`<p class="lab">${t('이 브랜드에서 고려한 점','What I considered')}</p>
- <div class="two"><p class="s q">${x(w.q)}</p><div><p class="i" style="font-size:28px;margin-bottom:10px">${t('그래서,','So,')}</p><p style="font-size:clamp(18px,1.5vw,21px)">${x(w.why)}</p></div></div>
- <div class="choices">${w.choices.map((c,i)=>{const v=t(c[0],c[1]);return `<div><em>0${i+1}</em><h3>${v[0]}</h3><p>${v[1]}</p></div>`}).join('')}</div>`)}
+ <h1 style="font-family:${F0[3]};font-weight:${F0[4]};font-style:${F0[5]||'normal'};letter-spacing:-.02em"><b>${w.name}</b><span class="i l">${w.en}</span></h1>
+ <p class="head" style="font-family:${F0[3]};font-weight:${F0[4]};font-style:${F0[5]||'normal'};line-height:1.3">${x(w.head)}</p>
+ <div class="facts"><div><b>${t('업종','Industry')}</b>${x(w.kind)}</div><div><b>${t('역할','Role')}</b>${t('기획 · 디자인 · 개발 (1인)','Strategy · design · code (solo)')}</div><div><b>${t('성격','Type')}</b>${t('가상 브랜드 콘셉트','Fictional brand concept')}</div><div><b>${t('제목 글꼴','Display type')}</b>${F0[0]}</div></div>`,'ch')}
+<div class="shotwrap f" style="--bg:${w.pal[0]};--fg:${w.pal[1]};padding-top:0" data-b="${w.pal[0]}" data-c="${w.pal[1]}"><div class="w"><div class="expand" id="expand"><figure class="bf ss" id="ss"><div class="bfb" aria-hidden="true"><i></i><i></i><i></i><span>${host(w.url)}</span></div><div class="ssv">${slides.map((s,j)=>`<img src="img/${s[0]}.jpg" alt="${nm(w)} · ${s[1]}" ${j?'loading="lazy"':''} width="1280" height="808" class="${j?'':'on'}">`).join('')}</div><div class="ssd">${slides.map((s,j)=>`<button aria-label="${t('화면','Screen')} ${j+1}" aria-current="${j===0}"></button>`).join('')}</div></figure></div>
+ <p style="margin-top:16px;font-size:15px">${t('실제 사이트 화면 '+slides.length+'장이 차례로 넘어가요. 점을 누르면 원하는 화면에서 멈춰요.',slides.length+' real screens from the site, in turn. Press a dot to stop on one.')}</p></div></div>
+${sec('paper',`<p class="lab">${t('이 브랜드를 만든 과정','How this brand was made')}</p>
+ <h2 class="d" style="font-size:clamp(34px,4.4vw,68px);max-width:16em;margin-bottom:clamp(36px,5vw,72px)">${t('질문지에서 화면까지, <span class="i">다섯 단계.</span>','From questionnaire to screen, <span class="i l">in five steps.</span>')}</h2>
+ <ol class="proc">
+ ${step('01','개요','Overview',`<p class="big">${x(e.goal)}</p><dl><div><dt>${t('누구를 위해','For whom')}</dt><dd>${x(e.who)}</dd></div><div><dt>${t('출발한 질문','Starting question')}</dt><dd>${x(w.q)}</dd></div></dl>`)}
+ ${step('02','리서치','Research',`<div class="quotes">${e.voice.map(q=>`<q>${x(q)}</q>`).join('')}</div><p class="note">${t('콘셉트 작업이라 실제 인터뷰 대신, 이 업종 손님이 자주 하는 질문을 가정해 세웠어요. 실제 의뢰에서는 질문지와 후기에서 이 말을 모아요.','As a concept project, these are assumed customer questions typical of the industry. On real projects they come from the questionnaire and reviews.')}</p>`)}
+ ${step('03','인사이트','Insight',`<p class="ins" style="font-family:${F0[3]};font-weight:${F0[4]};font-style:${F0[5]||'normal'}">${x(e.insight)}</p><p>${x(w.why)}</p>`)}
+ ${step('04','UX/UI','UX/UI',`<p class="sub">${t('사이트 구조','Site structure')}</p><div class="pages">${e.pages.map((p,j)=>`<span>${String(j+1).padStart(2,'0')} ${x(p)}</span>`).join('')}</div><div class="choices">${w.choices.map((c,i)=>{const v=t(c[0],c[1]);return `<div><em>0${i+1}</em><h3>${v[0]}</h3><p>${v[1]}</p></div>`}).join('')}</div>`)}
+ ${step('05','페이지','Pages',`<p class="big">${x(w.sig)}</p>`)}
+ </ol>`)}
 ${sec([w.pal[1],w.pal[0]],`<p class="lab">${t('실제 화면에서','On the live site')}</p>
- <h2 class="d" style="font-size:clamp(30px,3.6vw,56px);max-width:20em;line-height:1.3">${x(w.sig)}</h2>
  <div class="shots">${w.shots.map(s=>`<div>${frame(w,s[0],t(s[1],s[2]))}</div>`).join('')}</div>`)}
-${sec('paper',`<div class="two" style="align-items:end"><div><p class="lab">${t('브랜드 색','Brand colours')}</p><div class="swb">${w.pal.map(c=>`<div><span style="background:${c}"></span>${c}</div>`).join('')}</div></div>
- <div><p class="s" style="font-size:clamp(28px,3vw,44px);margin-bottom:24px">${t('직접 들어가서<br>움직여 보세요.','Go in and<br>try it yourself.')}</p><a class="btn" href="${w.url}" style="min-width:min(100%,360px)">${t('실제 사이트 들어가기','Visit the live site')}<span aria-hidden="true">↗</span></a></div></div>`)}
+${sec('paper',`<p class="lab">${t('브랜드 키트','Brand kit')}</p>
+ <div class="kit"><div><p class="sub">${t('글꼴','Type')}</p>${e.fonts.map(f=>`<div class="spec"><p style="font-family:${f[3]};font-weight:${f[4]};font-style:${f[5]||'normal'}">${f[6]}</p><span><b>${f[0]}</b> · ${t(f[1],f[2])}</span></div>`).join('')}</div>
+ <div><p class="sub">${t('색 · 누르면 복사돼요','Colours · press to copy')}</p><div class="swk">${w.pal.map(c=>`<button class="swc" data-c="${c}" style="background:${c};color:${dark(c)?'#f3efe7':'#121212'}"><small>${c}</small></button>`).join('')}</div>
+ <p class="sub" style="margin-top:32px">${t('말투','Tone of voice')}</p><div class="tone">${e.tone.map(x).map(v=>`<span>${v}</span>`).join('')}</div></div></div>
+ <div class="two" style="align-items:end;margin-top:clamp(56px,7vw,110px)"><p class="s" style="font-size:clamp(28px,3vw,44px)">${t('직접 들어가서<br>움직여 보세요.','Go in and<br>try it yourself.')}</p><div><a class="btn" href="${w.url}" style="min-width:min(100%,360px)">${t('실제 사이트 들어가기','Visit the live site')}<span aria-hidden="true">↗</span></a></div></div>`)}
 <a href="#work-${n.id}" class="f" data-view style="--bg:#121212;--fg:#f3efe7;display:block;text-decoration:none" data-b="#121212" data-c="#f3efe7"><div class="w next"><div><p class="lab">${t('다음 작업','Next project')}</p><h2><b class="d">${n.name}</b> <span class="i l" style="font-size:.4em">${n.en} →</span></h2></div>${frame(n,n.id)}</div></a>`},
-
 can:()=>`
 ${sec('blush',`<p class="lab">${t('할 수 있는 것','Capabilities')}</p>
  <h1 class="d" style="font-size:clamp(52px,9vw,150px);max-width:12em">${t('말 대신,<br><span class="s">실제 화면으로</span> 보여드릴게요.','Not in words.<br><span class="s">In real screens.</span>')}</h1>
  <p style="font-size:clamp(18px,1.6vw,22px);max-width:36em;margin-top:32px">${t('마주가 실제로 만든 사이트 안에서, 어떤 장치를 왜 넣었는지 모았어요. 어떤 장치를 고를지는 그 브랜드의 이야기가 정해요.','Devices I have actually built into real sites, and why. Which one a brand gets is decided by its story.')}</p>`)}
+${sec('ink',`<p class="lab">${t('같은 소식, 일곱 개의 목소리','One message, seven voices')}</p>
+ <div class="two" style="align-items:end;margin-bottom:clamp(28px,4vw,48px)"><h2 class="d" style="font-size:clamp(36px,5vw,80px)">${t('브랜드마다 <span class="s">글꼴도, 말투도,</span> 움직임도 달라요.','Each brand gets its own <span class="s">type, tone</span> and motion.')}</h2><p style="font-size:clamp(17px,1.4vw,20px);max-width:30em">${t('"새 시즌이 시작됐어요"라는 같은 소식을 마주가 만든 일곱 브랜드는 이렇게 다르게 전해요. 브랜드를 눌러 바꿔 보세요.','The same news, "a new season has started", told seven ways by the seven brands maju designed. Press a brand to switch.')}</p></div>
+ ${voices()}`)}
 ${CAPS.map((c,i)=>{const w=G(c.w),sh=w.shots.find(s=>s[0]===c.s);return sec(c.c,`<div class="two"><div><p class="lab">${String(i+1).padStart(2,'0')} · ${nm(w)}</p><h2 class="d">${x(c.n)}</h2><p style="font-size:clamp(18px,1.5vw,21px);max-width:28em">${x(c.d)}</p><a class="lk" href="#work-${w.id}">${t('이 작업 자세히 보기','See this project')} →</a></div><div>${frame(w,c.s,sh?t(sh[1],sh[2]):'')}</div></div>`,'capb')}).join('')}
 ${sec('ink',`<p class="lab">${t('모든 사이트에 기본으로','Included with every site')}</p>
  <h2 class="d" style="font-size:clamp(44px,6vw,100px);margin-bottom:clamp(36px,5vw,64px)">${t('보이지 않는 곳까지 <span class="i">챙겨요.</span>','The unseen parts, <span class="i">handled.</span>')}</h2>
@@ -440,7 +593,7 @@ let ticking=false;addEventListener('scroll',()=>{if(ticking)return;ticking=true;
 addEventListener('resize',onScroll);
 function wire(){
  clearInterval(rotTimer);rotI=0;rotPaint();if(!reduce&&document.getElementById('rot'))rotTimer=setInterval(()=>{if(document.hidden)return;rotI++;rotPaint()},2600);
- act=null;expand=document.getElementById('expand');
+ act=null;expand=document.getElementById('expand');vwire();swire();
  document.querySelectorAll('[data-fx]').forEach(el=>{const s=el.textContent;el.setAttribute('aria-label',s);el.innerHTML=[...s].map((c,i)=>`<span class="ch" aria-hidden="true" style="--i:${i}">${c}</span>`).join('')});
  if(!reduce&&'IntersectionObserver' in window&&matchMedia('(hover:none)').matches){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const el=e.target;el.classList.add('play');setTimeout(()=>el.classList.remove('play'),2200)}}),{threshold:.7});document.querySelectorAll('.fx.type,.fx.wave,.fx.space').forEach(el=>io.observe(el))}
  onScroll();
