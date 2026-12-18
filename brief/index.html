@@ -200,6 +200,7 @@ function review(){
   <h2>${sent?'잘 받았어요. 감사합니다!':'이렇게 보내 드릴게요.'}</h2>
   <p class="hint">${sent?'2~3일 안에 이 내용을 정리한 방향 제안과 첫 화면 시안을 보내 드릴게요. 자료 파일은 곧 메일로 요청드릴게요.':empty?`비어 있는 문항이 ${empty}개 있어요. 그대로 보내셔도 제가 리서치로 채울게요.`:'빠짐없이 써 주셨어요. 고칠 곳이 있으면 "고치기"를 눌러 주세요.'}</p>
   <dl>${qs.map((q,k)=>{const v=A[q.id],t=Array.isArray(v)?v.join(', '):v;return `<div class="row"><dt>${esc(q.q)}${sent?'':`<button class="edit" data-k="${k}">고치기</button>`}</dt><dd class="${t?'':'empty'}">${t?esc(t):'비워 둠'}</dd></div>`}).join('')}</dl>
+  ${sent?'':'<label style="display:flex;gap:10px;align-items:flex-start;margin:28px 0 0;font-size:15px;line-height:1.6;cursor:pointer"><input type="checkbox" id="agree" style="width:20px;height:20px;margin-top:3px;flex:none"><span><b>개인정보 수집·이용에 동의해요.</b> 수집 항목: 이름, 연락처, 가게 정보와 위 답변 · 목적: 의뢰 상담과 작업 진행 · 보관: 상담이 끝난 뒤 1년, 이후 삭제. 동의하지 않으면 질문지를 보낼 수 없어요.</span></label>'}
   <div class="nav">${sent?'<button class="btn go" id="copy">내용 복사하기</button>':'<button class="btn go" id="send">질문지 보내기</button><button class="btn back" id="prev">이전</button>'}</div>
   <p class="note" id="note"></p></div>`;
  document.querySelectorAll('.edit').forEach(b=>b.onclick=()=>go(+b.dataset.k));
@@ -209,7 +210,7 @@ function review(){
 }
 async function copy(){try{await navigator.clipboard.writeText(summary());$('#note').textContent='복사했어요. 메일이나 메시지에 붙여 넣어 주세요.'}catch(e){$('#note').textContent='복사가 막혀 있어요. 위 내용을 직접 선택해 주세요.'}}
 async function submit(){
- const b=$('#send'),note=$('#note');b.disabled=true;b.textContent='보내는 중…';
+ const b=$('#send'),note=$('#note');const ag=$('#agree');if(ag&&!ag.checked){note.textContent='개인정보 수집·이용에 동의해 주셔야 보낼 수 있어요.';ag.focus();return}b.disabled=true;b.textContent='보내는 중…';
  let ok=false;
  // 배포 후 폼 전송 주소를 여기에 넣으세요 (예: Formspree에서 받은 주소)
  const FORM_ENDPOINT='';
